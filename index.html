@@ -175,7 +175,7 @@
       }
 
       @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
+        :root:not([data-theme="light"]):not([data-style="classic"]):not([data-style="win98"]) {
           --primary: #93d88f;
           --on-primary: #00390f;
           --primary-container: #155019;
@@ -2033,11 +2033,6 @@
         border-radius: 5px;
       }
 
-      /* 原版没有亮/暗概念，隐藏主题按钮 */
-      [data-style="classic"] #themeToggleBtn {
-        display: none;
-      }
-
       /* ============================================================
          二、98 风 —— 灰色面板 + 立体边框 + 系统字体
          ============================================================ */
@@ -2555,10 +2550,6 @@
         display: none;
       }
 
-      [data-style="win98"] #themeToggleBtn {
-        display: none;
-      }
-
       /* 顶栏做成 Win98 窗口标题栏 */
       [data-style="win98"] .top-app-bar {
         background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
@@ -2584,6 +2575,371 @@
       [data-style="win98"] ::selection {
         background: #000080;
         color: #ffffff;
+      }
+
+      /* ============ 经典风 · 深色 ============ */
+      [data-style="classic"][data-theme="dark"] {
+        --primary: #6fcf7f;
+        --on-primary: #06240d;
+        --primary-container: #1f3a29;
+        --on-primary-container: #b7e6c3;
+        --secondary-container: #1f3a29;
+        --on-secondary-container: #b7e6c3;
+
+        --on-surface: #e4e4e4;
+        --on-surface-variant: #a8a8a8;
+        --surface-container-lowest: #14191d;
+        --surface-container-low: #1b2126;
+        --surface-container: #1b2126;
+        --surface-container-high: #1b2126;
+        --surface-container-highest: #242b31;
+        --outline: #4a5257;
+        --outline-variant: #333a40;
+
+        --alpha-card: 1;
+        --alpha-panel: 1;
+        --alpha-strong: 100%;
+        --scene-surface: #23231c;
+
+        --elev-1: none;
+        --elev-2: none;
+        --elev-3: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      [data-style="classic"][data-theme="dark"] body {
+        background: #0f1418 !important;
+        color: #e4e4e4;
+      }
+
+      [data-style="classic"][data-theme="dark"] .container,
+      [data-style="classic"][data-theme="dark"] .top-app-bar {
+        background: #1b2126;
+        box-shadow: none;
+      }
+
+      [data-style="classic"][data-theme="dark"] h1 {
+        color: #7cc98f;
+      }
+
+      [data-style="classic"][data-theme="dark"] .top-app-bar__title {
+        color: #7cc98f;
+      }
+
+      [data-style="classic"][data-theme="dark"] .top-app-bar__subtitle {
+        color: #9aa3a8;
+      }
+
+      [data-style="classic"][data-theme="dark"] .brand-mark {
+        background: #1f3a29;
+      }
+
+      [data-style="classic"][data-theme="dark"] .left-noise {
+        background: #1b2126;
+        border-color: #333a40;
+      }
+
+      [data-style="classic"][data-theme="dark"] .stat-box {
+        background: #1f2a24;
+      }
+
+      [data-style="classic"][data-theme="dark"] .stat-box > div:first-child {
+        color: #9ab8a3;
+      }
+
+      [data-style="classic"][data-theme="dark"] .stat-box > div:last-child {
+        color: #e4e4e4;
+      }
+
+      [data-style="classic"][data-theme="dark"] .btn--tonal,
+      [data-style="classic"][data-theme="dark"] .btn--outlined,
+      [data-style="classic"][data-theme="dark"] .btn--text,
+      [data-style="classic"][data-theme="dark"] .mode-btn {
+        background: #2b3238;
+        color: #d8d8d8;
+        border-color: #3d454b;
+      }
+
+      [data-style="classic"][data-theme="dark"] .mode-btn.active {
+        background: #4caf50;
+        color: #ffffff;
+        border-color: #4caf50;
+      }
+
+      [data-style="classic"][data-theme="dark"] .btn:disabled {
+        background: #333a40;
+        color: #7a8288;
+      }
+
+      [data-style="classic"][data-theme="dark"] .sub,
+      [data-style="classic"][data-theme="dark"] .mode-hint {
+        color: #9aa3a8;
+      }
+
+      [data-style="classic"][data-theme="dark"] .progress-container {
+        background: #333a40;
+      }
+
+      [data-style="classic"][data-theme="dark"] .progress-text {
+        color: #cfd6da;
+      }
+
+      [data-style="classic"][data-theme="dark"] .scene-container {
+        background: #23231c;
+        border-color: #4a4a40;
+      }
+
+      [data-style="classic"][data-theme="dark"] .history-chart {
+        background: #161b1f;
+        border-color: #333a40;
+      }
+
+      [data-style="classic"][data-theme="dark"] .history-chart p {
+        color: #9aa3a8;
+      }
+
+      [data-style="classic"][data-theme="dark"] .modal-card {
+        background: #1b2126;
+        color: #e4e4e4;
+      }
+
+      [data-style="classic"][data-theme="dark"] .setting-item {
+        background: #232a30;
+      }
+
+      [data-style="classic"][data-theme="dark"] .achievement {
+        background: #1f2a24;
+      }
+
+      [data-style="classic"][data-theme="dark"] .achievement.unlocked {
+        background: #26402f;
+        color: #c8e6c9;
+      }
+
+      [data-style="classic"][data-theme="dark"] .achievement-icon {
+        background: #2b3238;
+      }
+
+      [data-style="classic"][data-theme="dark"] .style-switch {
+        border-color: #3d454b;
+      }
+
+      [data-style="classic"][data-theme="dark"] .style-opt {
+        color: #b8c0c5;
+      }
+
+      [data-style="classic"][data-theme="dark"] .style-opt.active {
+        background: #4caf50;
+        color: #ffffff;
+      }
+
+      [data-style="classic"][data-theme="dark"] .icon-btn:hover {
+        background: #2b3238;
+      }
+
+      [data-style="classic"][data-theme="dark"] input[type="number"] {
+        background: #14191d;
+        color: #e4e4e4;
+        border-color: #3d454b;
+      }
+
+      [data-style="classic"][data-theme="dark"] .toast {
+        background: #e4e4e4;
+        color: #14191d;
+      }
+
+      /* ============ 98 风 · 夜间 ============ */
+      [data-style="win98"][data-theme="dark"] {
+        --on-surface: #ffffff;
+        --on-surface-variant: #e0e0e0;
+        --surface-container-lowest: #1a1a1a;
+        --surface-container-low: #2b2b2b;
+        --surface-container: #2b2b2b;
+        --surface-container-high: #2b2b2b;
+        --surface-container-highest: #2b2b2b;
+        --outline: #6b6b6b;
+        --outline-variant: #4a4a4a;
+        --inverse-surface: #ffffff;
+        --inverse-on-surface: #000000;
+        --scene-surface: #1a1a1a;
+      }
+
+      [data-style="win98"][data-theme="dark"] body {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .container,
+      [data-style="win98"][data-theme="dark"] .left-noise,
+      [data-style="win98"][data-theme="dark"] .right-stats,
+      [data-style="win98"][data-theme="dark"] .scene-container,
+      [data-style="win98"][data-theme="dark"] .history-chart,
+      [data-style="win98"][data-theme="dark"] .modal-card {
+        background: #2b2b2b;
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .top-app-bar {
+        background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] h1,
+      [data-style="win98"][data-theme="dark"] .sub,
+      [data-style="win98"][data-theme="dark"] .mode-hint,
+      [data-style="win98"][data-theme="dark"] .stat-box > div:first-child,
+      [data-style="win98"][data-theme="dark"] #noiseLevel,
+      [data-style="win98"][data-theme="dark"] .left-noise .mode-text,
+      [data-style="win98"][data-theme="dark"] .mode-label {
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .stat-box > div:last-child {
+        color: #7fb2ff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .btn,
+      [data-style="win98"][data-theme="dark"] .mode-btn,
+      [data-style="win98"][data-theme="dark"] .icon-btn,
+      [data-style="win98"][data-theme="dark"] .style-opt,
+      [data-style="win98"][data-theme="dark"] .close-modal {
+        background: #2b2b2b;
+        color: #ffffff;
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .btn.is-pressed,
+      [data-style="win98"][data-theme="dark"] .mode-btn.is-pressed,
+      [data-style="win98"][data-theme="dark"] .style-opt.active,
+      [data-style="win98"][data-theme="dark"] .mode-btn.active {
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .btn:disabled {
+        color: #808080;
+        text-shadow: 1px 1px 0 #000000;
+      }
+
+      [data-style="win98"][data-theme="dark"] .progress-container {
+        background: #1a1a1a;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .progress-bar {
+        background: #2b6bd4;
+        background-image: repeating-linear-gradient(
+          to right,
+          #2b6bd4 0 12px,
+          transparent 12px 14px
+        );
+      }
+
+      [data-style="win98"][data-theme="dark"] .progress-text {
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .noise-visualizer {
+        background: #101010;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .noise-fill {
+        background: #2b6bd4;
+      }
+
+      [data-style="win98"][data-theme="dark"] .noise-indicator {
+        background: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .modal-header {
+        background: linear-gradient(90deg, #000080, #1084d0);
+      }
+
+      [data-style="win98"][data-theme="dark"] .setting-item {
+        background: #2b2b2b;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .setting-label,
+      [data-style="win98"][data-theme="dark"] .setting-label > span:last-child {
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] input[type="number"] {
+        background: #101010;
+        color: #ffffff;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track {
+        background: #101010;
+        border-color: #7a7a7a;
+        box-shadow: inset 1px 1px 0 #000000;
+      }
+
+      [data-style="win98"][data-theme="dark"] input[type="range"]::-webkit-slider-thumb {
+        background: #2b2b2b;
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .slider {
+        background: #101010;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .switch input:checked + .slider {
+        background: #101010;
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .switch input:checked + .slider::before {
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .style-switch {
+        border-color: #101010 #7a7a7a #7a7a7a #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .style-opt + .style-opt {
+        border-left-color: #101010;
+      }
+
+      [data-style="win98"][data-theme="dark"] .achievement {
+        background: #2b2b2b;
+        color: #ffffff;
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .achievement.unlocked {
+        background: #003a52;
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .achievement-icon {
+        background: #101010;
+        border-color: #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .history-chart p {
+        color: #ffffff;
+      }
+
+      [data-style="win98"][data-theme="dark"] .chart-bar {
+        background: #2b6bd4;
+      }
+
+      [data-style="win98"][data-theme="dark"] .scene-container:empty::after {
+        color: #9a9a9a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .credit-link {
+        background: #2b2b2b;
+        color: #ffffff;
+        border-color: #7a7a7a #101010 #101010 #7a7a7a;
+      }
+
+      [data-style="win98"][data-theme="dark"] .right-stats .stat-box:not(:last-child) {
+        border-bottom-color: #101010;
+        box-shadow: 0 1px 0 #7a7a7a;
       }
     </style>
   </head>
@@ -2702,9 +3058,9 @@
               <span id="styleNameValue">MD3 火力全开</span>
             </div>
             <div class="style-switch" id="styleSwitch" role="tablist" aria-label="界面风格">
-              <button class="style-opt active" data-style="md3" type="button" role="tab">MD3</button>
-              <button class="style-opt" data-style="classic" type="button" role="tab">经典</button>
-              <button class="style-opt" data-style="win98" type="button" role="tab">98</button>
+              <button class="style-opt active" data-style-opt="md3" type="button" role="tab">MD3</button>
+              <button class="style-opt" data-style-opt="classic" type="button" role="tab">经典</button>
+              <button class="style-opt" data-style-opt="win98" type="button" role="tab">98</button>
             </div>
           </div>
           <div class="setting-item">
@@ -3838,7 +4194,7 @@
         function applyStyle(name) {
           root.setAttribute("data-style", name);
           Array.prototype.forEach.call(styleOpts, function (b) {
-            b.classList.toggle("active", b.dataset.style === name);
+            b.classList.toggle("active", b.dataset.styleOpt === name);
           });
           if (styleLabel) styleLabel.textContent = STYLE_NAMES[name] || name;
         }
@@ -3852,7 +4208,7 @@
 
         Array.prototype.forEach.call(styleOpts, function (btn) {
           btn.addEventListener("click", function () {
-            var name = btn.dataset.style;
+            var name = btn.dataset.styleOpt;
             applyStyle(name);
             try {
               localStorage.setItem(STYLE_KEY, name);
