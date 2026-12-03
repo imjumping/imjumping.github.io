@@ -82,6 +82,19 @@
 
         /* ---- misc ---- */
         --blur-amount: 10px;
+
+        /* ---- motion: M3 Expressive springs ---- */
+        --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+        --spring-soft: cubic-bezier(0.2, 0.9, 0.3, 1);
+        --dur-fast: 180ms;
+        --dur: 320ms;
+        --dur-slow: 480ms;
+
+        /* ---- expressive translucent surfaces ---- */
+        --alpha-card: 0.74;
+        --alpha-panel: 0.66;
+        --shape-press: 12px;
       }
 
       [data-theme="dark"] {
@@ -247,9 +260,13 @@
 
       /* ---------- surfaces ---------- */
       .surface {
-        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
+        background: color-mix(
+          in srgb,
+          var(--surface-container-low) calc(var(--alpha-panel) * 100%),
+          transparent
+        );
+        backdrop-filter: blur(var(--blur-amount)) saturate(135%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(135%);
         border-radius: var(--shape-xl);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
       }
@@ -257,13 +274,18 @@
       /* ---------- top app bar ---------- */
       .top-app-bar {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         display: flex;
         align-items: center;
         gap: 12px;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 14px 4px 10px;
+        max-width: min(1072px, 100%);
+        margin: 8px auto 0;
+        padding: 8px 8px 8px 12px;
+        border-radius: var(--shape-full);
+        background: color-mix(in srgb, var(--surface-container-low) 55%, transparent);
+        backdrop-filter: blur(var(--blur-amount)) saturate(140%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(140%);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
       }
 
       .brand-mark {
@@ -273,7 +295,7 @@
         display: grid;
         place-items: center;
         font-size: 22px;
-        border-radius: var(--shape-lg);
+        border-radius: 42% 58% 55% 45% / 48% 44% 56% 52%;
         background: var(--primary-container);
         color: var(--on-primary-container);
       }
@@ -288,7 +310,8 @@
         margin: 0;
         font-size: 20px;
         line-height: 26px;
-        font-weight: 500;
+        font-weight: 700;
+        letter-spacing: -0.2px;
         color: var(--on-surface);
       }
 
@@ -324,8 +347,15 @@
         font-size: 20px;
         line-height: 1;
         cursor: pointer;
-        transition: background-color 0.2s var(--ease-standard);
+        transition: background-color var(--dur-fast) var(--ease-standard),
+          border-radius var(--dur) var(--spring-snappy),
+          transform var(--dur) var(--spring-snappy);
         font-family: inherit;
+      }
+
+      .icon-btn:active {
+        border-radius: var(--shape-press);
+        transform: scale(0.92);
       }
 
       .icon-btn::after,
@@ -381,8 +411,8 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        height: 40px;
-        padding: 0 20px;
+        height: 44px;
+        padding: 0 22px;
         border: none;
         border-radius: var(--shape-full);
         font-family: inherit;
@@ -390,15 +420,12 @@
         font-weight: 500;
         letter-spacing: 0.1px;
         cursor: pointer;
-        transition: box-shadow 0.2s var(--ease-standard),
-          background-color 0.2s var(--ease-standard),
-          border-color 0.2s var(--ease-standard), transform 0.12s var(--ease-standard);
+        transition: box-shadow var(--dur-fast) var(--ease-standard),
+          background-color var(--dur-fast) var(--ease-standard),
+          border-color var(--dur-fast) var(--ease-standard),
+          border-radius var(--dur) var(--spring-snappy),
+          transform var(--dur) var(--spring-snappy);
         white-space: nowrap;
-      }
-
-      .btn > * {
-        position: relative;
-        z-index: 1;
       }
 
       .btn--filled {
@@ -432,8 +459,11 @@
         padding: 0 16px;
       }
 
+      /* M3 Expressive：按压时形状变形（pill → 12px 圆角）*/
       .btn:not(:disabled):active {
-        transform: scale(0.97);
+        border-radius: var(--shape-press);
+        transform: scale(0.96);
+        transition-duration: var(--dur-fast);
       }
 
       .btn:disabled,
@@ -476,9 +506,13 @@
         flex: 0 0 auto;
         padding: 12px 8px;
         gap: 10px;
-        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
+        background: color-mix(
+          in srgb,
+          var(--surface-container-low) calc(var(--alpha-panel) * 100%),
+          transparent
+        );
+        backdrop-filter: blur(var(--blur-amount)) saturate(135%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(135%);
         border-radius: var(--shape-xl);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
       }
@@ -584,9 +618,13 @@
         max-width: 760px;
         min-width: 0;
         padding: 28px 28px 24px;
-        background: color-mix(in srgb, var(--surface-container) 96%, transparent);
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
+        background: color-mix(
+          in srgb,
+          var(--surface-container) calc(var(--alpha-card) * 100%),
+          transparent
+        );
+        backdrop-filter: blur(var(--blur-amount)) saturate(135%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(135%);
         border-radius: var(--shape-xl);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
         box-shadow: var(--elev-1);
@@ -594,11 +632,12 @@
 
       h1 {
         margin: 0 0 6px;
-        font-size: 26px;
-        line-height: 34px;
-        font-weight: 500;
-        letter-spacing: 0;
+        font-size: 30px;
+        line-height: 36px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
         color: var(--on-surface);
+        text-wrap: balance;
       }
 
       .sub {
@@ -624,8 +663,8 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        height: 40px;
-        padding: 0 18px;
+        height: 44px;
+        padding: 0 18px 0 14px;
         border: none;
         background: transparent;
         color: var(--on-surface);
@@ -634,8 +673,12 @@
         font-weight: 500;
         letter-spacing: 0.1px;
         cursor: pointer;
-        transition: background-color 0.2s var(--ease-standard),
-          color 0.2s var(--ease-standard);
+        transition: background-color var(--dur-fast) var(--ease-standard),
+          color var(--dur-fast) var(--ease-standard);
+      }
+
+      .mode-btn:active {
+        transform: scale(0.97);
       }
 
       .mode-btn + .mode-btn {
@@ -647,10 +690,22 @@
         color: var(--on-secondary-container);
       }
 
-      .mode-btn.active::before {
+      .mode-btn::before {
         content: "✓";
+        display: inline-block;
+        width: 14px;
+        opacity: 0;
+        overflow: hidden;
         font-size: 13px;
         font-weight: 700;
+        transform: scale(0.4);
+        transition: opacity var(--dur-fast) var(--ease-standard),
+          transform var(--dur) var(--spring-snappy);
+      }
+
+      .mode-btn.active::before {
+        opacity: 1;
+        transform: scale(1);
       }
 
       .seg-icon {
@@ -693,11 +748,34 @@
       }
 
       .progress-bar {
+        position: relative;
         height: 100%;
         width: 0%;
         border-radius: var(--shape-full);
         background: var(--primary);
-        transition: width 0.1s linear;
+        transition: width var(--dur) var(--spring-soft);
+      }
+
+      .progress-bar::after {
+        content: "";
+        position: absolute;
+        right: -3px;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        transform: translateY(-50%) scale(0.6);
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent);
+        opacity: 0;
+        transition: opacity var(--dur-fast) var(--ease-standard),
+          transform var(--dur) var(--spring-snappy);
+      }
+
+      .progress-bar[style*="width: 0%"]::after,
+      .progress-bar[style*="width:0%"]::after {
+        opacity: 0;
+        transform: translateY(-50%) scale(0.6);
       }
 
       .progress-text {
@@ -723,7 +801,7 @@
         align-items: flex-end;
         align-content: flex-end;
         gap: 8px;
-        border-radius: var(--shape-xl);
+        border-radius: 32px;
         background: var(--scene-surface);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
       }
@@ -822,9 +900,13 @@
         flex: 0 0 auto;
         padding: 6px;
         gap: 2px;
-        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
+        background: color-mix(
+          in srgb,
+          var(--surface-container-low) calc(var(--alpha-panel) * 100%),
+          transparent
+        );
+        backdrop-filter: blur(var(--blur-amount)) saturate(135%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(135%);
         border-radius: var(--shape-xl);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
       }
@@ -851,9 +933,10 @@
       }
 
       .stat-box > div:last-child {
-        font-size: 22px;
-        line-height: 28px;
-        font-weight: 500;
+        font-size: 24px;
+        line-height: 30px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
         color: var(--on-surface);
         font-variant-numeric: tabular-nums;
       }
@@ -877,6 +960,8 @@
         justify-content: center;
         padding: 24px;
         background: color-mix(in srgb, var(--scrim) 42%, transparent);
+        backdrop-filter: blur(calc(var(--blur-amount) * 1.4));
+        -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 1.4));
         visibility: hidden;
         opacity: 0;
         transition: opacity 0.2s var(--ease-standard),
@@ -898,14 +983,14 @@
         color: var(--on-surface);
         border-radius: var(--shape-xl);
         box-shadow: var(--elev-3);
-        transform: scale(0.92);
+        transform: scale(0.9) translateY(12px);
         opacity: 0;
-        transition: transform 0.25s var(--ease-standard),
-          opacity 0.2s var(--ease-standard);
+        transition: transform var(--dur-slow) var(--spring-spatial),
+          opacity var(--dur) var(--ease-standard);
       }
 
       .modal-overlay.active .modal-card {
-        transform: scale(1);
+        transform: scale(1) translateY(0);
         opacity: 1;
       }
 
@@ -1147,8 +1232,8 @@
         box-shadow: var(--elev-3);
         opacity: 0;
         transform: translateX(-50%) translateY(16px) scale(0.98);
-        transition: opacity 0.2s var(--ease-standard),
-          transform 0.25s var(--ease-emphasized);
+        transition: opacity var(--dur-fast) var(--ease-standard),
+          transform var(--dur-slow) var(--spring-spatial);
         pointer-events: none;
       }
 
