@@ -6,384 +6,750 @@
       name="viewport"
       content="width=device-width, initial-scale=1, user-scalable=no"
     />
+    <link rel="icon" href="favicon.ico" />
+    <meta name="theme-color" content="#F7FBF2" />
     <title>安静种树，但喊叫也可</title>
     <meta
       name="description"
       content="持续安静或大声早读，即可种下植物，合并成大树。"
     />
     <style>
+      /* ============================================================
+         Material Design 3 — 安静种树
+         Design tokens / shape / type scale / components
+         ============================================================ */
+
       * {
         -webkit-tap-highlight-color: transparent;
         box-sizing: border-box;
         user-select: none;
-        font-family:
-          "OPPO Sans 4.0",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
       }
 
       :root {
+        /* ---- color: light scheme (seed #2E7D32) ---- */
+        --primary: #2c6b32;
+        --on-primary: #ffffff;
+        --primary-container: #aef2ac;
+        --on-primary-container: #00210a;
+        --secondary: #52634f;
+        --on-secondary: #ffffff;
+        --secondary-container: #d5e8ce;
+        --on-secondary-container: #101f0f;
+        --tertiary: #39656a;
+        --on-tertiary: #ffffff;
+        --tertiary-container: #bcebf0;
+        --on-tertiary-container: #002023;
+        --error: #ba1a1a;
+        --on-error: #ffffff;
+        --error-container: #ffdad6;
+        --on-error-container: #410002;
+
+        --surface: #f7fbf2;
+        --on-surface: #191d17;
+        --surface-variant: #dee5d8;
+        --on-surface-variant: #42493f;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #f1f5ec;
+        --surface-container: #ebefe6;
+        --surface-container-high: #e6e9e0;
+        --surface-container-highest: #e0e4db;
+        --outline: #72796e;
+        --outline-variant: #c2c9bb;
+        --inverse-surface: #2e322b;
+        --inverse-on-surface: #eff2e9;
+        --scrim: #000000;
+
+        --scene-surface: #e9f4e0;
+        --bg-scrim: rgba(247, 251, 242, 0.74);
+
+        /* ---- elevation ---- */
+        --elev-0: none;
+        --elev-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+        --elev-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+        --elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+
+        /* ---- shape ---- */
+        --shape-xs: 4px;
+        --shape-sm: 8px;
+        --shape-md: 12px;
+        --shape-lg: 16px;
+        --shape-xl: 28px;
+        --shape-full: 999px;
+
+        /* ---- motion ---- */
+        --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+        --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+        /* ---- misc ---- */
         --blur-amount: 10px;
-        --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-        --radius-lg: 45px;
-        --radius-md: 20px;
+      }
+
+      [data-theme="dark"] {
+        --primary: #93d88f;
+        --on-primary: #00390f;
+        --primary-container: #155019;
+        --on-primary-container: #aef2ac;
+        --secondary: #b9ccb4;
+        --on-secondary: #253422;
+        --secondary-container: #3b4b38;
+        --on-secondary-container: #d5e8ce;
+        --tertiary: #a0cfd4;
+        --on-tertiary: #00363b;
+        --tertiary-container: #1e4d52;
+        --on-tertiary-container: #bcebf0;
+        --error: #ffb4ab;
+        --on-error: #690005;
+        --error-container: #93000a;
+        --on-error-container: #ffdad6;
+
+        --surface: #10140f;
+        --on-surface: #e1e4db;
+        --surface-variant: #42493f;
+        --on-surface-variant: #c2c9bb;
+        --surface-container-lowest: #0b0f0a;
+        --surface-container-low: #191d17;
+        --surface-container: #1d211b;
+        --surface-container-high: #272b25;
+        --surface-container-highest: #32362f;
+        --outline: #8c9388;
+        --outline-variant: #42493f;
+        --inverse-surface: #e1e4db;
+        --inverse-on-surface: #2e322b;
+        --scrim: #000000;
+
+        --scene-surface: #1b2b1c;
+        --bg-scrim: rgba(9, 12, 8, 0.82);
+
+        --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+        --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
+        --elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --primary: #93d88f;
+          --on-primary: #00390f;
+          --primary-container: #155019;
+          --on-primary-container: #aef2ac;
+          --secondary: #b9ccb4;
+          --on-secondary: #253422;
+          --secondary-container: #3b4b38;
+          --on-secondary-container: #d5e8ce;
+          --tertiary: #a0cfd4;
+          --on-tertiary: #00363b;
+          --tertiary-container: #1e4d52;
+          --on-tertiary-container: #bcebf0;
+          --error: #ffb4ab;
+          --on-error: #690005;
+          --error-container: #93000a;
+          --on-error-container: #ffdad6;
+
+          --surface: #10140f;
+          --on-surface: #e1e4db;
+          --surface-variant: #42493f;
+          --on-surface-variant: #c2c9bb;
+          --surface-container-lowest: #0b0f0a;
+          --surface-container-low: #191d17;
+          --surface-container: #1d211b;
+          --surface-container-high: #272b25;
+          --surface-container-highest: #32362f;
+          --outline: #8c9388;
+          --outline-variant: #42493f;
+          --inverse-surface: #e1e4db;
+          --inverse-on-surface: #2e322b;
+          --scene-surface: #1b2b1c;
+        --bg-scrim: rgba(9, 12, 8, 0.82);
+
+          --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+          --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
+          --elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      /* ---------- base ---------- */
+      html {
+        color-scheme: light dark;
       }
 
       body {
-        text-align: center;
-        padding: 16px;
         margin: 0;
+        padding: 0 16px 32px;
         min-height: 100vh;
-        background: url(https://uapis.cn/api/v1/random/image?category=landscape) fixed center/cover no-repeat;
+        text-align: center;
+        color: var(--on-surface);
+        font-family: "Roboto", "Noto Sans SC", "OPPO Sans 4.0", "PingFang SC",
+          "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        background: url(https://uapis.cn/api/v1/random/image?category=landscape)
+          fixed center / cover no-repeat;
+        background-color: var(--surface);
         transition: filter 0.2s;
       }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: var(--bg-scrim);
+        z-index: 0;
+        pointer-events: none;
+      }
+
       ::-webkit-scrollbar {
         display: none;
       }
-      /* 全局容器 */
-      .container {
-        max-width: 800px;
-        margin: 0 auto;
-        background-color: rgba(255, 255, 255, 0.2);
-        padding: 20px;
-        border-radius: var(--radius-lg);
-        backdrop-filter: blur(var(--blur-amount));
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        position: relative;
-        z-index: 5;
+
+      :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
       }
 
-      h1 {
-        color: #2e8b57;
-        margin: 0 0 8px;
-        font-size: 28px;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      /* ---------- type scale ---------- */
+      .t-display {
+        font-size: 34px;
+        line-height: 40px;
+        font-weight: 400;
+        letter-spacing: 0;
       }
-
-      .sub {
+      .t-headline-s {
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 500;
+      }
+      .t-title-l {
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+      }
+      .t-title-m {
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 500;
+      }
+      .t-body-m {
         font-size: 14px;
-        opacity: 0.9;
+        line-height: 20px;
+        font-weight: 400;
+      }
+      .t-label-l {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        letter-spacing: 0.1px;
+      }
+      .t-label-m {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
       }
 
-      /* 模式切换 */
-      .mode-selector {
-        margin: 16px 0;
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-        align-items: center;
+      /* ---------- surfaces ---------- */
+      .surface {
+        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+        border-radius: var(--shape-xl);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
       }
 
-      .mode-btn {
-        padding: 8px 20px;
-        border: 2px solid rgba(255, 255, 255, 0.5);
-        background: rgba(255, 255, 255, 0.25);
-        border-radius: 60px;
-        font-weight: 600;
-        color: white;
-        cursor: pointer;
-        transition: 0.1s linear;
-      }
-
-      .mode-btn.active {
-        border-color: #4caf50;
-        background: rgba(76, 175, 80, 0.5);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-      }
-
-      .mode-btn[data-mode="reading"].active {
-        border-color: #ff9800;
-        background: rgba(255, 152, 0, 0.5);
-      }
-
-      .mode-indicator {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 30px;
-        font-size: 11px;
-        font-weight: bold;
-        margin-left: 8px;
-      }
-
-      .mode-indicator.quiet {
-        background: #4caf50;
-        color: white;
-      }
-      .mode-indicator.reading {
-        background: #ff9800;
-        color: white;
-      }
-
-      /* 按钮组 */
-      .controls {
-        margin: 16px 0;
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      button {
-        background: #4caf50;
-        color: white;
-        border: none;
-        padding: 10px 18px;
-        font-weight: 600;
-        border-radius: 60px;
-        cursor: pointer;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        transition: transform 200ms cubic-bezier(.2,.9,.2,1), box-shadow 120ms;
-        border: 1px solid rgba(255, 255, 255, 0.3); 
-        min-width: 100px;
-        will-change: transform;
+      /* ---------- top app bar ---------- */
+      .top-app-bar {
         position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 14px 4px 10px;
       }
 
-      /* 可点击按钮按下显示带回弹的缩放效果 */
-      button:not(:disabled):active {
-        transform: scale(0.94);
-        transition-timing-function: cubic-bezier(.34,1.56,.64,1);
-      }
-
-      /* 成就圆形按钮 */
-      .achieve-btn {
-        box-sizing: border-box;
+      .brand-mark {
+        width: 44px;
+        height: 44px;
         flex: 0 0 auto;
-        max-width: 48px;
-        height: 48px;
-        border-radius: 40px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        border-radius: var(--shape-lg);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+      }
+
+      .top-app-bar__text {
+        flex: 1;
+        text-align: left;
+        min-width: 0;
+      }
+
+      .top-app-bar__title {
+        margin: 0;
+        font-size: 20px;
+        line-height: 26px;
+        font-weight: 500;
+        color: var(--on-surface);
+      }
+
+      .top-app-bar__subtitle {
+        margin: 0;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: var(--on-surface-variant);
+      }
+
+      .top-app-bar__actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      /* ---------- icon button ---------- */
+      .icon-btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: inline-grid;
+        place-items: center;
+        border: none;
+        border-radius: var(--shape-full);
+        background: transparent;
+        color: var(--on-surface-variant);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.2s var(--ease-standard);
+        font-family: inherit;
+      }
+
+      .icon-btn::after,
+      .btn::after,
+      .mode-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: currentColor;
+        opacity: 0;
+        transition: opacity 0.15s var(--ease-standard);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .icon-btn:hover::after,
+      .btn:hover::after,
+      .mode-btn:hover::after {
+        opacity: 0.08;
+      }
+
+      .icon-btn:active::after,
+      .btn:active::after,
+      .mode-btn:active::after {
+        opacity: 0.12;
+      }
+
+      .md3-ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.22;
+        transform: scale(0);
+        animation: md3Ripple 0.55s var(--ease-standard) forwards;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes md3Ripple {
+        to {
+          transform: scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0;
-        margin: 0;
-        font-size: 20px;
-        line-height: 1;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(255,255,255,0.12);
-        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        gap: 8px;
+        height: 40px;
+        padding: 0 20px;
+        border: none;
+        border-radius: var(--shape-full);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.1px;
         cursor: pointer;
-      }
-      .achieve-btn:active {
-        transform: scale(0.92);
-      }
-
-      /* 禁用态按钮灰色、无缩放效果 */
-      button:disabled,
-      button[disabled] {
-        background: rgba(158,158,158,0.95);
-        color: rgba(255,255,255,0.9);
-        cursor: default;
-        box-shadow: none;
-        transform: none !important;
-        filter: grayscale(20%);
-        border: 1px solid rgba(255,255,255,0.06);
+        transition: box-shadow 0.2s var(--ease-standard),
+          background-color 0.2s var(--ease-standard),
+          border-color 0.2s var(--ease-standard), transform 0.12s var(--ease-standard);
+        white-space: nowrap;
       }
 
-      /* 进度+噪音区 */
-      .noise-level-container {
-        background: rgba(0, 0, 0, 0.2);
-        padding: 16px;
-        border-radius: 60px;
-        margin: 16px 0;
-      }
-      .noise-level {
-        font-size: 18px;
-        font-weight: bold;
-      }
-      /* 垂直音量条（放置在左侧） */
-      .noise-visualizer {
-        width: 44px;
-        height: 260px;
-        background: linear-gradient(to top, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.15) 100%);
-        border-radius: 40px;
-        margin: 6px 8px;
+      .btn > * {
         position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: stretch;
-      }
-      .noise-indicator {
-        position: absolute;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: white;
-        box-shadow: 0 0 8px rgba(255,255,255,0.9);
-        transform: translateY(-50%);
-        transition: top 0.08s linear;
-      }
-      .noise-threshold {
-        position: absolute;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: rgba(255, 215, 0, 0.95);
-        box-shadow: 0 0 6px gold;
+        z-index: 1;
       }
 
-      /* 左中右整体布局 */
+      .btn--filled {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+      .btn--filled:hover {
+        box-shadow: var(--elev-1);
+      }
+
+      .btn--tonal {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+      }
+      .btn--tonal:hover {
+        box-shadow: var(--elev-1);
+      }
+
+      .btn--outlined {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid var(--outline);
+      }
+      .btn--outlined:hover {
+        background: color-mix(in srgb, var(--primary) 8%, transparent);
+      }
+
+      .btn--text {
+        background: transparent;
+        color: var(--primary);
+        padding: 0 16px;
+      }
+
+      .btn:not(:disabled):active {
+        transform: scale(0.97);
+      }
+
+      .btn:disabled,
+      .btn[disabled] {
+        background: color-mix(in srgb, var(--on-surface) 12%, transparent);
+        color: color-mix(in srgb, var(--on-surface) 38%, transparent);
+        border-color: transparent;
+        box-shadow: none;
+        cursor: default;
+        transform: none;
+      }
+
+      .btn:disabled::after {
+        opacity: 0 !important;
+      }
+
+      /* 圆形图标按钮（成就）保持轻盈 */
+      .achieve-btn {
+        background: transparent;
+      }
+
+      /* ---------- layout ---------- */
       .main-layout {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: flex-start;
         justify-content: center;
-        gap: 12px;
-        max-width: 980px;
-        margin: 0 auto;
-      }
-      
-
-      /* 右侧统计栏，竖向排列并用虚线分隔 */
-      .right-stats {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-        align-items: stretch;
-        width: 160px;
-        background: rgba(255,255,255,0.06);
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
-        border-radius: 18px;
-        padding: 6px;
-        box-shadow: var(--shadow);
-      }
-      .right-stats .stat-box {
-        background: transparent;
-        margin: 0;
-        border-radius: 8px;
-        padding: 10px 12px;
-        text-align: left;
-        font-weight: 600;
-      }
-      .right-stats .stat-box:not(:last-child) {
-        border-bottom: 1px dashed rgba(255,255,255,0.12);
+        gap: 16px;
+        max-width: 1200px;
+        margin: 8px auto 0;
       }
 
-      /* 左侧面板模糊与圆角 */
+      /* ---------- left: noise meter ---------- */
       .left-noise {
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 64px;
-        flex-shrink: 0;
-        background: rgba(255,255,255,0.04);
+        width: 100px;
+        flex: 0 0 auto;
+        padding: 12px 8px;
+        gap: 10px;
+        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
         backdrop-filter: blur(var(--blur-amount));
         -webkit-backdrop-filter: blur(var(--blur-amount));
-        border-radius: 16px;
-        padding: 8px;
-        box-shadow: var(--shadow);
+        border-radius: var(--shape-xl);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
       }
-      /* 固定音量文字区域，使用等宽数字并固定高度，避免频繁更新时造成布局抖动 */
+
       .left-noise .noise-level {
-        height: 42px;
         width: 100%;
+        height: 36px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 12px;
-        margin-bottom: 8px;
-        writing-mode: horizontal-tb;
+        gap: 2px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--on-surface-variant);
       }
+
       #noiseLevel {
         display: block;
+        text-align: center;
+        font-family: "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--on-surface);
+      }
+
+      .noise-visualizer {
+        position: relative;
+        width: 40px;
+        height: 200px;
+        border-radius: var(--shape-full);
+        overflow: hidden;
+        background: color-mix(in srgb, var(--surface-container-highest) 90%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--outline-variant) 70%, transparent);
+      }
+
+      .noise-visualizer .noise-fill {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0%;
+        border-radius: var(--shape-full);
+        background: linear-gradient(
+          to top,
+          var(--primary) 0%,
+          #8fce7a 55%,
+          #e8c46a 78%,
+          #e0876f 100%
+        );
+        transition: height 0.08s linear;
+      }
+
+      .noise-indicator {
+        position: absolute;
+        left: 4px;
+        right: 4px;
+        height: 3px;
+        border-radius: var(--shape-full);
+        background: var(--on-surface);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--surface) 70%, transparent);
+        transform: translateY(-50%);
+        transition: top 0.08s linear;
+        z-index: 2;
+      }
+
+      .noise-threshold {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 2px dashed color-mix(in srgb, var(--on-surface) 70%, transparent);
+        z-index: 1;
+      }
+
+      .left-noise .mode-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
         width: 100%;
         text-align: center;
-        font-family: "Noto Sans SC", SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
-        font-variant-numeric: tabular-nums;
+        font-size: 10px;
+        line-height: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--on-surface-variant);
+        white-space: nowrap;
+      }
+
+      .left-noise .mode-label {
+        font-size: 9px;
+        line-height: 12px;
+        letter-spacing: 0.4px;
+                opacity: 0.72;
+      }
+
+      /* ---------- center card ---------- */
+      .container {
+        position: relative;
+        flex: 1 1 auto;
+        max-width: 760px;
+        min-width: 0;
+        padding: 28px 28px 24px;
+        background: color-mix(in srgb, var(--surface-container) 96%, transparent);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+        border-radius: var(--shape-xl);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+        box-shadow: var(--elev-1);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 26px;
+        line-height: 34px;
+        font-weight: 500;
+        letter-spacing: 0;
+        color: var(--on-surface);
+      }
+
+      .sub {
+        margin: 0 0 20px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--on-surface-variant);
+      }
+
+      /* ---------- segmented buttons (mode) ---------- */
+      .segmented {
+        display: inline-flex;
+        border: 1px solid var(--outline);
+        border-radius: var(--shape-full);
+        overflow: hidden;
+        max-width: 100%;
+      }
+
+      .mode-btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 18px;
+        border: none;
+        background: transparent;
+        color: var(--on-surface);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.1px;
+        cursor: pointer;
+        transition: background-color 0.2s var(--ease-standard),
+          color 0.2s var(--ease-standard);
+      }
+
+      .mode-btn + .mode-btn {
+        border-left: 1px solid var(--outline);
+      }
+
+      .mode-btn.active {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+      }
+
+      .mode-btn.active::before {
+        content: "✓";
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .seg-icon {
+        font-size: 16px;
         line-height: 1;
       }
-      .left-noise .noise-visualizer {
-        width: 44px;
-        height: 200px;
-        border-radius: 12px;
-        background: linear-gradient(to top, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
-        position: relative;
-        overflow: hidden;
+
+      .mode-selector {
+        margin: 0 0 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
 
-      .progress-container {
-        width: 100%;
-        background: rgba(0, 0, 0, 0.3);
-        border-radius: 40px;
-        height: 28px;
-        overflow: hidden;
-        position: relative;
-        margin-top: 8px;
+      .mode-hint {
+        display: block;
+        margin: 0 0 20px;
+        font-size: 11px;
+        line-height: 16px;
+        color: var(--on-surface-variant);
       }
+
+      .controls {
+        margin: 0 0 20px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      /* ---------- progress ---------- */
+      .progress-container {
+        position: relative;
+        width: 100%;
+        height: 8px;
+        margin: 4px 0 4px;
+        border-radius: var(--shape-full);
+        background: var(--surface-container-highest);
+        overflow: visible;
+      }
+
       .progress-bar {
         height: 100%;
-        background: #4caf50;
         width: 0%;
+        border-radius: var(--shape-full);
+        background: var(--primary);
         transition: width 0.1s linear;
       }
+
       .progress-text {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-weight: bold;
-        color: white;
-        text-shadow: 0 1px 2px black;
-        font-size: 13px;
+        right: 0;
+        bottom: 12px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: var(--on-surface-variant);
+        font-variant-numeric: tabular-nums;
       }
 
-      /* 统计卡片 */
-      .stats {
-        display: flex;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 20px 0;
-      }
-      .stat-box {
-        background: rgba(255, 255, 255, 0.85);
-        padding: 10px 16px;
-        border-radius: 48px;
-        min-width: 130px;
-        text-align: center;
-        font-weight: 600;
-      }
-      .stat-box div:first-child {
-        font-size: 13px;
-        opacity: 0.8;
-      }
-      .stat-box div:last-child {
-        font-size: 26px;
-        font-weight: 800;
-      }
-
-      /* 植物场景区 */
+      /* ---------- scene ---------- */
       .scene-container {
         min-height: 280px;
-        background: rgba(235, 225, 190, 0.8);
-        border-radius: 40px;
-        margin: 20px 0;
+        margin: 24px 0 16px;
         padding: 24px;
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: flex-end;
-        gap: 10px;
-        border: 2px solid rgba(255, 255, 240, 0.8);
-        box-shadow:
-          inset 0 2px 8px rgba(0, 0, 0, 0.05),
-          0 4px 12px rgba(0, 0, 0, 0.1);
+        align-content: flex-end;
+        gap: 8px;
+        border-radius: var(--shape-xl);
+        background: var(--scene-surface);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
       }
+
+      .scene-container:empty::after {
+        content: "🌱 安静下来，第一棵植物就会长出来";
+        align-self: center;
+        margin: auto;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        color: color-mix(in srgb, var(--on-surface-variant) 68%, transparent);
+      }
+
       .tree {
         font-size: 32px;
+        line-height: 1;
         margin: 4px;
-        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
-        transition: transform 0.1s ease;
+        filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+        transition: transform 0.18s var(--ease-emphasized);
       }
+
       .sapling {
         font-size: 26px;
       }
 
-      /* 叶子动画 */
       .leaf {
         position: absolute;
         font-size: 14px;
@@ -391,6 +757,7 @@
         pointer-events: none;
         z-index: 2;
       }
+
       @keyframes floatLeaf {
         0% {
           transform: translateY(0) rotate(0deg);
@@ -402,255 +769,419 @@
         }
       }
 
-      /* 历史图表 */
+      /* ---------- history chart ---------- */
       .history-chart {
-        width: 100%;
-        height: 200px;
-        background: rgba(0, 0, 0, 0.1);
-        border-radius: 28px;
-        margin: 20px 0;
         position: relative;
+        width: 100%;
+        height: 190px;
+        margin: 0;
         padding: 12px;
+        border-radius: var(--shape-lg);
+        background: color-mix(
+          in srgb,
+          var(--surface-container-highest) 92%,
+          transparent
+        );
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
+        text-align: left;
+        overflow: hidden;
+        transition: height 0.25s var(--ease-standard);
       }
+
+      .history-chart:not(:has(.chart-bar)) {
+        height: 56px;
+      }
+
+      .history-chart p {
+        margin: 0 0 0 4px;
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        color: var(--on-surface-variant);
+      }
+
       .chart-bar {
         position: absolute;
         bottom: 20px;
         width: 32px;
-        background: #4caf50;
-        border-radius: 12px 12px 6px 6px;
-        transition: height 0.2s;
+        border-radius: 12px 12px 4px 4px;
+        background: linear-gradient(
+          to top,
+          var(--primary) 0%,
+          color-mix(in srgb, var(--primary) 62%, var(--primary-container))
+        );
+        transition: height 0.25s var(--ease-standard);
       }
 
-      /* 模态框全局 */
+      /* ---------- right stats ---------- */
+      .right-stats {
+        display: flex;
+        flex-direction: column;
+        width: 180px;
+        flex: 0 0 auto;
+        padding: 6px;
+        gap: 2px;
+        background: color-mix(in srgb, var(--surface-container-low) 96%, transparent);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+        border-radius: var(--shape-xl);
+        border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+      }
+
+      .right-stats .stat-box {
+        padding: 14px 16px;
+        border-radius: var(--shape-lg);
+        text-align: left;
+        background: transparent;
+      }
+
+      .right-stats .stat-box:not(:last-child) {
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--outline-variant) 55%, transparent);
+        border-radius: var(--shape-lg) var(--shape-lg) 4px 4px;
+      }
+
+      .stat-box > div:first-child {
+        font-size: 11px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        color: var(--on-surface-variant);
+      }
+
+      .stat-box > div:last-child {
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 500;
+        color: var(--on-surface);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* stats（居中统计条，保留类名兼容） */
+      .stats {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 20px 0;
+      }
+
+      /* ---------- dialog ---------- */
       .modal-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(8px);
+        inset: 0;
         z-index: 1000;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 24px;
+        background: color-mix(in srgb, var(--scrim) 42%, transparent);
         visibility: hidden;
         opacity: 0;
-        transition:
-          visibility 0.2s,
-          opacity 0.2s;
+        transition: opacity 0.2s var(--ease-standard),
+          visibility 0.2s var(--ease-standard);
       }
+
       .modal-overlay.active {
         visibility: visible;
         opacity: 1;
       }
+
       .modal-card {
-        background: rgba(30, 40, 30, 0.1);
-        backdrop-filter: blur(12px);
-        width: 90%;
-        max-width: 460px;
-        border-radius: 48px;
-        padding: 24px 20px 28px;
-        box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
-        border: 1px solid rgba(255, 255, 200, 0.4);
-        color: white;
-        transform: scale(0.95);
-        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-        filter: blur(20px);
+        width: 100%;
+        max-width: 480px;
+        max-height: 86vh;
+        overflow-y: auto;
+        padding: 24px;
+        background: var(--surface-container-high);
+        color: var(--on-surface);
+        border-radius: var(--shape-xl);
+        box-shadow: var(--elev-3);
+        transform: scale(0.92);
+        opacity: 0;
+        transition: transform 0.25s var(--ease-standard),
+          opacity 0.2s var(--ease-standard);
       }
+
       .modal-overlay.active .modal-card {
-        transform: scale(1);filter:none;
+        transform: scale(1);
+        opacity: 1;
       }
+
       .modal-header {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid rgba(255, 255, 200, 0.3);
-        padding-bottom: 12px;
-        margin-bottom: 18px;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
       }
+
       .modal-header h3 {
         margin: 0;
-        font-size: 26px;
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-align: left;
       }
+
       .close-modal {
-        background: rgba(255, 80, 80, 0.7);
-        border: none;
-        font-size: 24px;
-        width: 44px;
-        height: 44px;
-        border-radius: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        color: white;
-        padding: 0;
-        box-shadow: none;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        flex: 0 0 auto;
       }
-      .close-modal:active {
-        transform: scale(0.92);
-      }
+
       .settings-grid {
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 10px;
       }
+
       .setting-item {
-        background: rgba(0, 0, 0, 0.3);
-        padding: 12px 16px;
-        border-radius: 32px;
+        padding: 14px 16px;
+        border-radius: var(--shape-lg);
+        background: color-mix(
+          in srgb,
+          var(--surface-container-lowest) 62%,
+          transparent
+        );
       }
+
       .setting-label {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        margin-bottom: 8px;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        line-height: 18px;
         font-weight: 500;
+        color: var(--on-surface);
       }
+
+      .setting-label > span:last-child {
+        color: var(--on-surface-variant);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---- slider ---- */
       input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
         width: 100%;
-        height: 6px;
-        border-radius: 10px;
-        background: #4caf50;
+        height: 20px;
+        background: transparent;
+        cursor: pointer;
+        margin: 0;
       }
-      input[type="number"] {
-        width: 75px;
-        background: rgba(255, 255, 255, 0.2);
+
+      input[type="range"]::-webkit-slider-runnable-track {
+        height: 4px;
+        border-radius: var(--shape-full);
+        background: linear-gradient(
+          to right,
+          var(--primary) 0%,
+          var(--primary) var(--fill, 0%),
+          color-mix(in srgb, var(--outline-variant) 85%, transparent)
+            var(--fill, 0%),
+          color-mix(in srgb, var(--outline-variant) 85%, transparent) 100%
+        );
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        margin-top: -7px;
+        border-radius: 50%;
+        background: var(--primary);
         border: none;
-        border-radius: 40px;
-        padding: 6px 12px;
-        color: white;
-        font-weight: bold;
-        text-align: center;
+        box-shadow: var(--elev-1);
       }
+
+      input[type="range"]::-moz-range-track {
+        height: 4px;
+        border-radius: var(--shape-full);
+        background: color-mix(in srgb, var(--outline-variant) 85%, transparent);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border: none;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+
+      /* ---- number field ---- */
+      input[type="number"] {
+        width: 84px;
+        padding: 8px 12px;
+        border-radius: var(--shape-sm);
+        border: 1px solid var(--outline);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+        color: var(--on-surface);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---- switch ---- */
       .switch {
         position: relative;
         display: inline-block;
-        width: 48px;
-        height: 24px;
-      }
-      .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-      }
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        border-radius: 34px;
-        transition: 0.2s;
-      }
-      .slider:before {
-        position: absolute;
-        content: "";
-        height: 20px;
-        width: 20px;
-        left: 2px;
-        bottom: 2px;
-        background-color: white;
-        border-radius: 50%;
-        transition: 0.2s;
-      }
-      input:checked + .slider {
-        background-color: #4caf50;
-      }
-      input:checked + .slider:before {
-        transform: translateX(24px);
+        width: 52px;
+        height: 32px;
+        flex: 0 0 auto;
       }
 
+      .switch input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .slider {
+        position: absolute;
+        inset: 0;
+        border-radius: var(--shape-full);
+        background: var(--surface-container-highest);
+        border: 2px solid var(--outline);
+        transition: background-color 0.2s var(--ease-standard),
+          border-color 0.2s var(--ease-standard);
+        pointer-events: none;
+      }
+
+      .slider::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        background: var(--outline);
+        transition: width 0.2s var(--ease-standard),
+          height 0.2s var(--ease-standard), left 0.2s var(--ease-standard),
+          background-color 0.2s var(--ease-standard);
+      }
+
+      input:checked + .slider {
+        background: var(--primary);
+        border-color: var(--primary);
+      }
+
+      input:checked + .slider::before {
+        width: 24px;
+        height: 24px;
+        left: 22px;
+        background: var(--on-primary);
+      }
+
+      /* ---------- achievements ---------- */
       .achievement {
         display: flex;
         align-items: center;
         gap: 14px;
-        background: rgba(255, 255, 200, 0.15);
-        margin: 12px 0;
-        padding: 12px;
-        border-radius: 40px;
-      }
-      .achievement.unlocked {
-        background: rgba(76, 175, 80, 0.4);
-        border-left: 4px solid #8bc34a;
-      }
-      .achievement-icon {
-        font-size: 32px;
-      }
-      .achievement-info {
-        flex: 1;
+        margin: 8px 0;
+        padding: 14px;
+        border-radius: var(--shape-lg);
+        background: var(--surface-container-highest);
         text-align: left;
       }
-      .achievement-title {
-        font-weight: bold;
-        margin-bottom: 4px;
+
+      .achievement.unlocked {
+        background: var(--primary-container);
+        color: var(--on-primary-container);
       }
 
+      .achievement-icon {
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+      }
+
+      .achievement-info {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        font-size: 13px;
+        line-height: 18px;
+      }
+
+      .achievement-title {
+        font-size: 15px;
+        line-height: 20px;
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      /* ---------- snackbar ---------- */
       .notification {
         position: fixed;
-        top: 20px;
         left: 50%;
-        transform: translateX(-50%) scale(75%);
-        background: #2e7d32;
-        color: white;
-        padding: 12px 28px;
-        border-radius: 60px;
+        bottom: 24px;
         z-index: 1100;
-        opacity: 0;
-        transition: 0.2s;
-        pointer-events: none;
+        max-width: min(92vw, 520px);
+        padding: 14px 20px;
+        border-radius: var(--shape-sm);
+        background: var(--inverse-surface);
+        color: var(--inverse-on-surface);
+        font-size: 14px;
+        line-height: 20px;
         font-weight: 500;
-        backdrop-filter: blur(8px);
-        box-shadow: 0 4px 12px black;
+        box-shadow: var(--elev-3);
+        opacity: 0;
+        transform: translateX(-50%) translateY(16px) scale(0.98);
+        transition: opacity 0.2s var(--ease-standard),
+          transform 0.25s var(--ease-emphasized);
+        pointer-events: none;
       }
+
       .notification.show {
         opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(100%);
+        transform: translateX(-50%) translateY(0) scale(1);
       }
 
-      @media (max-width: 550px) {
-        .container {
-          padding: 16px;
-        }
-        button {
-          width: auto;
-          min-width: 80px;
-        }
-        .stat-box {
-          min-width: 100px;
-        }
-      }
-
-      /* ---------------------------------
-         🔥 全新：过场动画与开始特效样式 
-         --------------------------------- */
-      
-      /* 开始按钮点击放射粒子特效容器 */
+      /* ---------- start transition ---------- */
       .burst-particle {
         position: fixed;
         pointer-events: none;
         z-index: 99999;
         font-size: 24px;
-        transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.8s ease-out;
+        transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.3, 1),
+          opacity 0.8s ease-out;
       }
 
-      /* 电影级黑金转场层 */
       .cinema-transition-overlay {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: radial-gradient(circle at center, #141f16 0%, #080d09 100%);
-        z-index: 100000; /* 置顶 */
+        inset: 0;
+        z-index: 100000;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
+        background: radial-gradient(
+          circle at center,
+          #16211a 0%,
+          #080d09 100%
+        );
         opacity: 1;
-        transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        transition: opacity 1.2s var(--ease-standard);
         pointer-events: all;
       }
 
@@ -659,27 +1190,26 @@
         pointer-events: none;
       }
 
-      /* 逐字显现文字容器 */
       .transition-text-container {
-        text-align: center;
-        color: #ffffff;
-        font-size: 38px;
-        font-weight: 800;
-        letter-spacing: 6px;
-        text-shadow: 0 0 15px rgba(76, 175, 80, 0.6), 0 0 30px rgba(76, 175, 80, 0.3);
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        padding: 0 20px;
         max-width: 800px;
+        padding: 0 24px;
+        text-align: center;
+        color: #eaf6e6;
+        font-size: 30px;
+        line-height: 42px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-shadow: 0 0 18px rgba(147, 216, 143, 0.45);
       }
 
-      /* 单个字符动效 */
       .char-span {
         display: inline-block;
         opacity: 0;
         transform: translateY(20px) scale(0.8);
-        animation: charReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        animation: charReveal 0.7s var(--ease-emphasized) forwards;
       }
 
       @keyframes charReveal {
@@ -689,11 +1219,14 @@
         }
       }
 
-      /* 转场点缀粒子 */
       .bg-sparkle {
         position: absolute;
-        background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
         border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(233, 255, 228, 0.85) 0%,
+          rgba(233, 255, 228, 0) 70%
+        );
         pointer-events: none;
         animation: sparkleFloat 1.5s ease-out forwards;
       }
@@ -712,41 +1245,175 @@
         }
       }
 
+      /* ---------- responsive ---------- */
+      @media (max-width: 1080px) {
+        .right-stats {
+          width: 160px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .main-layout {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+
+        .container {
+          max-width: none;
+          padding: 24px 20px 20px;
+        }
+
+        .left-noise {
+          flex-direction: row;
+          width: 100%;
+          justify-content: center;
+          gap: 14px;
+          padding: 10px 14px;
+        }
+
+        .left-noise .mode-text {
+          width: auto;
+          align-items: flex-start;
+          text-align: left;
+        }
+
+        .left-noise .noise-level {
+          width: auto;
+          height: auto;
+        }
+
+        .noise-visualizer {
+          width: 36px;
+          height: 120px;
+        }
+
+        .right-stats {
+          flex-direction: row;
+          flex-wrap: wrap;
+          width: 100%;
+          gap: 4px;
+        }
+
+        .right-stats .stat-box {
+          flex: 1 1 40%;
+          border-bottom: none !important;
+        }
+      }
+
+      @media (max-width: 560px) {
+        body {
+          padding: 0 12px 24px;
+        }
+
+        h1 {
+          font-size: 22px;
+          line-height: 30px;
+        }
+
+        .container {
+          padding: 20px 16px 16px;
+          border-radius: var(--shape-lg);
+        }
+
+        .segmented {
+          width: 100%;
+        }
+
+        .mode-btn {
+          flex: 1;
+          justify-content: center;
+          padding: 0 10px;
+          font-size: 13px;
+        }
+
+        .controls {
+          gap: 6px;
+        }
+
+        .btn {
+          height: 38px;
+          padding: 0 16px;
+          font-size: 13px;
+        }
+
+        .scene-container {
+          min-height: 220px;
+          padding: 16px;
+          border-radius: var(--shape-lg);
+        }
+
+        .transition-text-container {
+          font-size: 24px;
+          line-height: 34px;
+        }
+      }
     </style>
   </head>
   <body>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("md3-theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <div class="notification" id="notification"></div>
+
+    <!-- Top app bar -->
+    <header class="top-app-bar">
+      <div class="brand-mark" aria-hidden="true">🌳</div>
+      <div class="top-app-bar__text">
+        <h2 class="top-app-bar__title">安静种树</h2>
+        <p class="top-app-bar__subtitle">但喊叫也可</p>
+      </div>
+      <div class="top-app-bar__actions">
+        <button id="openAchieveBtn" class="icon-btn achieve-btn" title="成就殿堂" aria-label="成就殿堂">🏆</button>
+        <button id="themeToggleBtn" class="icon-btn" title="切换主题" aria-label="切换主题">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
     <div class="main-layout">
-      <div class="left-noise">
+      <!-- Left: live noise meter -->
+      <aside class="left-noise">
         <div class="noise-level">🔊 <span id="noiseLevel">0</span></div>
         <div class="noise-visualizer" id="noiseVisualizer">
-          <div class="noise-fill" id="noiseFill" style="height:0%;position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,#4caf50, #ffeb3b, #f44336);"></div>
-          <div class="noise-indicator" id="noiseIndicator" style="top:100%;"></div>
-          <div class="noise-threshold" id="noiseThreshold" style="top:70%;"></div>
+          <div class="noise-fill" id="noiseFill" style="height: 0%"></div>
+          <div class="noise-indicator" id="noiseIndicator" style="top: 100%"></div>
+          <div class="noise-threshold" id="noiseThreshold" style="top: 70%"></div>
         </div>
-        <div style="margin-top:8px; font-size:12px;">模式：<span id="modeText" class="mode-text">(低于阈值生长)</span></div>
-      </div>
+        <div class="mode-text"><span class="mode-label">模式</span><span id="modeText">(低于阈值生长)</span></div>
+      </aside>
 
-      <div class="container">
+      <!-- Center -->
+      <main class="container">
         <h1 id="TitleCt">安静种树，别说话 🤫</h1>
         <p class="sub">瞄喵！</p>
 
         <div class="mode-selector">
-          <button class="mode-btn active" data-mode="quiet">
-            😎 安静模式 <span class="mode-indicator quiet">低于阈值加分</span>
-          </button>
-          <button id="openAchieveBtn" class="achieve-btn" title="成就">🏆</button>
-          <button class="mode-btn" data-mode="reading">
-            😆 早读模式 <span class="mode-indicator reading">高于阈值加分</span>
-          </button>
+          <div class="segmented" role="tablist" aria-label="游戏模式">
+            <button class="mode-btn active" data-mode="quiet" role="tab">
+              <span class="seg-icon">😎</span><span class="seg-label">安静模式</span>
+            </button>
+            <button class="mode-btn" data-mode="reading" role="tab">
+              <span class="seg-icon">😆</span><span class="seg-label">早读模式</span>
+            </button>
+          </div>
         </div>
+        <span class="mode-hint">安静模式低于阈值生长 · 早读模式高于阈值生长</span>
 
         <div class="controls">
-          <button id="micBtn">🎤 授权麦克风</button>
-          <button id="startBtn" disabled>▶ 开始游戏</button>
-          <button id="stopBtn" disabled>⏸️ 停止游戏</button>
-          <button id="resetBtn">🗑️ 重置场景</button>
-          <button id="openSettingsBtn">⚙️ 设置</button>
+          <button id="micBtn" class="btn btn--filled">🎤 授权麦克风</button>
+          <button id="startBtn" class="btn btn--tonal" disabled>▶ 开始游戏</button>
+          <button id="stopBtn" class="btn btn--outlined" disabled>⏸️ 停止游戏</button>
+          <button id="resetBtn" class="btn btn--text">🗑️ 重置场景</button>
+          <button id="openSettingsBtn" class="btn btn--outlined">⚙️ 设置</button>
         </div>
 
         <div class="progress-container">
@@ -756,9 +1423,10 @@
 
         <div class="scene-container" id="sceneContainer"></div>
         <div class="history-chart" id="historyChart"><p>📊 近7天战绩</p></div>
-      </div>
+      </main>
 
-      <div class="right-stats" id="rightStats">
+      <!-- Right: stats -->
+      <aside class="right-stats" id="rightStats">
         <div class="stat-box">
           <div>🌱 小植物</div>
           <div id="saplingCount">0</div>
@@ -775,105 +1443,75 @@
           <div>📅 今日种植</div>
           <div id="todayCount">0</div>
         </div>
-      </div>
+      </aside>
     </div>
 
-    <!-- 设置模态框 -->
+    <!-- 设置对话框 -->
     <div id="settingsModal" class="modal-overlay">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="modal-header">
-          <h3>🌲 游戏设置</h3>
-          <button class="close-modal" id="closeSettingsBtn">✕</button>
+          <h3 id="settingsTitle">🌲 游戏设置</h3>
+          <button class="icon-btn close-modal" id="closeSettingsBtn" aria-label="关闭">✕</button>
         </div>
         <div class="settings-grid">
           <div class="setting-item">
             <div class="setting-label">
-              <span>🔇 安静阈值 (低于此值)</span
-              ><span id="thresholdValue">30</span>
+              <span>🔇 安静阈值 (低于此值)</span>
+              <span id="thresholdValue">30</span>
             </div>
             <input type="range" id="threshold" min="0" max="100" value="30" />
           </div>
           <div class="setting-item">
             <div class="setting-label">
-              <span>📢 早读阈值 (高于此值)</span
-              ><span id="readingThresholdValue">50</span>
+              <span>📢 早读阈值 (高于此值)</span>
+              <span id="readingThresholdValue">50</span>
             </div>
-            <input
-              type="range"
-              id="readingThreshold"
-              min="0"
-              max="100"
-              value="50"
-            />
+            <input type="range" id="readingThreshold" min="0" max="100" value="50" />
           </div>
           <div class="setting-item">
             <div class="setting-label">
-              <span>⏲️ 生长所需时间(秒)</span
-              ><input
-                type="number"
-                id="saplingTime"
-                min="1"
-                max="30"
-                value="5"
-                style="width: 80px"
-              />
+              <span>⏲️ 生长所需时间(秒)</span>
+              <input type="number" id="saplingTime" min="1" max="30" value="5" style="width: 84px" />
             </div>
           </div>
           <div class="setting-item">
             <div class="setting-label">
-              <span>🌿 小植物→大树所需数量</span
-              ><input
-                type="number"
-                id="saplingsPerTree"
-                min="2"
-                max="20"
-                value="10"
-                style="width: 80px"
-              />
+              <span>🌿 小植物→大树所需数量</span>
+              <input type="number" id="saplingsPerTree" min="2" max="20" value="10" style="width: 84px" />
             </div>
           </div>
           <div class="setting-item">
             <div class="setting-label">
-              <span>🎵 音效开关</span
-              ><label class="switch"
-                ><input type="checkbox" id="enableSounds" checked /><span
-                  class="slider"
-                ></span
-              ></label>
+              <span>🎵 音效开关</span>
+              <label class="switch">
+                <input type="checkbox" id="enableSounds" checked />
+                <span class="slider"></span>
+              </label>
             </div>
           </div>
           <div class="setting-item">
             <div class="setting-label">
-              <span>🌀 背景模糊度</span><span id="blurValue">10</span>
+              <span>🌀 背景模糊度</span>
+              <span id="blurValue">10</span>
             </div>
-            <input
-              type="range"
-              id="blurSlider"
-              min="0"
-              max="20"
-              value="10"
-              step="0.5"
-            />
+            <input type="range" id="blurSlider" min="0" max="20" value="10" step="0.5" />
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 成就模态框 -->
+    <!-- 成就对话框 -->
     <div id="achievementsModal" class="modal-overlay">
-      <div class="modal-card">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="achieveTitle">
         <div class="modal-header">
-          <h3>🏅 成就殿堂</h3>
-          <button class="close-modal" id="closeAchieveBtn">✕</button>
+          <h3 id="achieveTitle">🏅 成就殿堂</h3>
+          <button class="icon-btn close-modal" id="closeAchieveBtn" aria-label="关闭">✕</button>
         </div>
-        <div
-          id="achievementsList"
-          style="max-height: 55vh; overflow-y: auto"
-        ></div>
+        <div id="achievementsList"></div>
       </div>
     </div>
 
-    <script>
+<script>
       // ---------- 游戏核心状态 ----------
       let isRunning = false;
       let audioContext,
@@ -1793,5 +2431,89 @@
         burstClickEmoji(event.clientX, event.clientY);
       });
     </script>
+      <script>
+      // ---------- MD3 主题切换 + 涟漪反馈 ----------
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("themeToggleBtn");
+        var themeIcon = document.getElementById("themeIcon");
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+
+        function systemDark() {
+          return (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        }
+        function currentTheme() {
+          var t = root.getAttribute("data-theme");
+          if (t === "dark" || t === "light") return t;
+          return systemDark() ? "dark" : "light";
+        }
+        function applyTheme(t) {
+          root.setAttribute("data-theme", t);
+          if (themeIcon) themeIcon.textContent = t === "dark" ? "☀️" : "🌙";
+          if (metaTheme)
+            metaTheme.setAttribute("content", t === "dark" ? "#10140F" : "#F7FBF2");
+        }
+
+        applyTheme(currentTheme());
+
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            var next = currentTheme() === "dark" ? "light" : "dark";
+            try {
+              localStorage.setItem("md3-theme", next);
+            } catch (e) {}
+            applyTheme(next);
+          });
+        }
+
+        // 滑块已填充比例（MD3 active track）
+        var ranges = document.querySelectorAll('input[type="range"]');
+        function syncRange(el) {
+          var min = parseFloat(el.min) || 0;
+          var max = parseFloat(el.max) || 100;
+          var v = parseFloat(el.value);
+          if (isNaN(v)) v = min;
+          var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+          el.style.setProperty("--fill", pct.toFixed(2) + "%");
+        }
+        Array.prototype.forEach.call(ranges, function (el) {
+          el.addEventListener("input", function () {
+            syncRange(el);
+          });
+          el.addEventListener("change", function () {
+            syncRange(el);
+          });
+          syncRange(el);
+        });
+        // 设置载入后同步一次（游戏脚本会写入 localStorage 的值）
+        setTimeout(function () {
+          Array.prototype.forEach.call(ranges, syncRange);
+        }, 300);
+
+        // 涟漪
+        var rippleTargets = ".btn, .icon-btn, .mode-btn, .close-modal";
+        document.addEventListener("pointerdown", function (e) {
+          var target =
+            e.target && e.target.closest ? e.target.closest(rippleTargets) : null;
+          if (!target || target.disabled) return;
+          var rect = target.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height) * 2.2;
+          var ripple = document.createElement("span");
+          ripple.className = "md3-ripple";
+          ripple.style.width = size + "px";
+          ripple.style.height = size + "px";
+          ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+          ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+          target.appendChild(ripple);
+          setTimeout(function () {
+            if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+          }, 600);
+        });
+      })();
+    </script>
+
   </body>
 </html>
