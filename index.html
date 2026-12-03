@@ -26,6 +26,7 @@
       content="持续安静或大声早读，即可种下植物，合并成大树。"
     />
     <style>
+@layer app {
       /* ============================================================
          Material Design 3 — 安静种树
          Design tokens / shape / type scale / components
@@ -104,6 +105,8 @@
 
         /* ---- misc ---- */
         --blur-amount: 12px;
+        --bg-image: url(https://uapis.cn/api/v1/random/image?category=landscape);
+        --bg-fallback: #f7fbf2;
 
         /* ---- motion: MD3 官方 easing / duration 令牌 ---- */
         --ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
@@ -231,9 +234,12 @@
           "Microsoft YaHei", sans-serif;
         font-size: 14px;
         line-height: 1.5;
-        background: url(https://uapis.cn/api/v1/random/image?category=landscape)
-          fixed center / cover no-repeat;
-        background-color: var(--surface);
+        background-color: var(--bg-fallback);
+        background-image: var(--bg-image);
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
         transition: filter 0.2s;
       }
 
@@ -255,6 +261,84 @@
       :focus-visible {
         outline: 2px solid var(--primary);
         outline-offset: 2px;
+      }
+
+      input,
+      textarea {
+        user-select: text;
+        -webkit-user-select: text;
+      }
+
+      /* ---------- 壁纸选择 ---------- */
+      .wallpaper-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .wp-swatch {
+        width: 46px;
+        height: 32px;
+        padding: 0;
+        border-radius: var(--shape-sm);
+        border: 2px solid transparent;
+        background-size: cover;
+        background-position: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: transform var(--dur-short2) var(--ease-standard),
+          border-color var(--dur-short2) var(--ease-standard);
+      }
+
+      .wp-swatch:hover {
+        transform: translateY(-1px);
+      }
+
+      .wp-swatch.active {
+        border-color: var(--primary);
+      }
+
+      .wp-url {
+        width: 100%;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: var(--shape-sm);
+        border: 1px solid var(--outline);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+        color: var(--on-surface);
+        font-family: inherit;
+        font-size: 12px;
+      }
+
+      /* ---------- 自定义 CSS ---------- */
+      .css-input {
+        width: 100%;
+        min-height: 74px;
+        padding: 10px 12px;
+        border-radius: var(--shape-sm);
+        border: 1px solid var(--outline);
+        background: color-mix(in srgb, var(--surface) 70%, transparent);
+        color: var(--on-surface);
+        font-family: ui-monospace, Consolas, Menlo, monospace;
+        font-size: 12px;
+        line-height: 18px;
+        resize: vertical;
+      }
+
+      .css-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .css-warn {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        line-height: 15px;
+        color: var(--error);
       }
 
       /* ---------- type scale ---------- */
@@ -1036,7 +1120,7 @@
       .modal-card {
         width: 100%;
         max-width: 480px;
-        max-height: 86vh;
+        max-height: 90vh;
         overflow-y: auto;
         padding: 24px;
         background: color-mix(
@@ -1089,6 +1173,23 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+      }
+
+      @media (min-width: 760px) {
+        #settingsModal .modal-card {
+          max-width: 720px;
+        }
+
+        #settingsModal .settings-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          align-items: start;
+        }
+
+        #settingsModal .setting-item--wide {
+          grid-column: 1 / -1;
+        }
       }
 
       .setting-item {
@@ -1706,8 +1807,13 @@
       }
 
       /* 纯色桌面，不加载背景图，不叠任何滤镜 */
+      [data-style="classic"] {
+        --bg-image: none;
+        --bg-fallback: #f0f8ff;
+      }
+
       [data-style="classic"] body {
-        background: #f0f8ff !important;
+        background-color: #f0f8ff !important;
         font-family: Arial, "Helvetica Neue", "Microsoft YaHei", sans-serif;
         font-size: 14px;
         color: #1f1f1f;
@@ -1718,16 +1824,39 @@
         display: none;
       }
 
-      /* 所有磨砂玻璃一律关掉 —— 这就是原版「省性能」的关键 */
-      [data-style="classic"] .container,
-      [data-style="classic"] .left-noise,
-      [data-style="classic"] .right-stats,
-      [data-style="classic"] .top-app-bar,
-      [data-style="classic"] .scene-container,
-      [data-style="classic"] .modal-card,
-      [data-style="classic"] .credit-link {
+      /* 默认关掉磨砂 —— 这就是原版「省性能」的关键；开启开关后恢复 */
+      [data-style="classic"]:not([data-blur="on"]) .container,
+      [data-style="classic"]:not([data-blur="on"]) .left-noise,
+      [data-style="classic"]:not([data-blur="on"]) .right-stats,
+      [data-style="classic"]:not([data-blur="on"]) .top-app-bar,
+      [data-style="classic"]:not([data-blur="on"]) .scene-container,
+      [data-style="classic"]:not([data-blur="on"]) .modal-card,
+      [data-style="classic"]:not([data-blur="on"]) .credit-link {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
+      }
+
+      /* 开启模糊后：面板降透明度，磨砂才看得出来 */
+      [data-blur="on"][data-style="classic"] .container {
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(var(--blur-amount)) saturate(120%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(120%);
+      }
+
+      [data-blur="on"][data-style="classic"] .top-app-bar {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+      }
+
+      [data-blur="on"][data-style="classic"] .left-noise {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+      }
+
+      [data-blur="on"][data-style="classic"] .stat-box {
+        background: rgba(233, 247, 239, 0.82);
       }
 
       [data-style="classic"] h1 {
@@ -1747,6 +1876,65 @@
         border-radius: 10px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         padding: 20px;
+      }
+
+      /* 布局：单列居中，统计变成一行四格（对齐原版） */
+      [data-style="classic"] .main-layout {
+        flex-direction: column;
+        align-items: center;
+        max-width: 800px;
+        gap: 14px;
+      }
+
+      [data-style="classic"] .container {
+        order: 2;
+        width: 100%;
+        max-width: 800px;
+      }
+
+      [data-style="classic"] .left-noise {
+        order: 1;
+        flex-direction: row;
+        width: 100%;
+        max-width: 800px;
+        gap: 14px;
+        padding: 8px 16px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      [data-style="classic"] .left-noise .noise-visualizer {
+        width: 22px;
+        height: 46px;
+        border-radius: 6px;
+      }
+
+      [data-style="classic"] .left-noise .noise-indicator {
+        height: 2px;
+      }
+
+      [data-style="classic"] .left-noise .noise-level {
+        width: auto;
+        height: auto;
+      }
+
+      [data-style="classic"] .left-noise .mode-text {
+        width: auto;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      [data-style="classic"] .right-stats {
+        order: 3;
+        flex-direction: row;
+        width: 100%;
+        max-width: 800px;
+        gap: 10px;
+      }
+
+      [data-style="classic"] .right-stats .stat-box {
+        flex: 1 1 0;
+        text-align: center;
       }
 
       /* 顶栏：原版没有，这里做成朴素页头 */
@@ -2086,8 +2274,13 @@
         --spring-soft: linear;
       }
 
+      [data-style="win98"] {
+        --bg-image: none;
+        --bg-fallback: #008080;
+      }
+
       [data-style="win98"] body {
-        background: #008080;
+        background-color: #008080;
         font-family: Tahoma, "MS Sans Serif", "Microsoft YaHei", "SimSun",
           "Segoe UI", sans-serif;
         font-size: 12px;
@@ -2112,8 +2305,28 @@
         border-color: #ffffff #808080 #808080 #ffffff;
         border-radius: 0;
         box-shadow: none !important;
+      }
+
+      [data-style="win98"]:not([data-blur="on"]) .container,
+      [data-style="win98"]:not([data-blur="on"]) .left-noise,
+      [data-style="win98"]:not([data-blur="on"]) .right-stats,
+      [data-style="win98"]:not([data-blur="on"]) .top-app-bar,
+      [data-style="win98"]:not([data-blur="on"]) .scene-container,
+      [data-style="win98"]:not([data-blur="on"]) .history-chart,
+      [data-style="win98"]:not([data-blur="on"]) .modal-card {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
+      }
+
+      [data-blur="on"][data-style="win98"] .container,
+      [data-blur="on"][data-style="win98"] .left-noise,
+      [data-blur="on"][data-style="win98"] .right-stats,
+      [data-blur="on"][data-style="win98"] .scene-container,
+      [data-blur="on"][data-style="win98"] .history-chart,
+      [data-blur="on"][data-style="win98"] .modal-card {
+        background: rgba(192, 192, 192, 0.78);
+        backdrop-filter: blur(var(--blur-amount)) saturate(115%);
+        -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(115%);
       }
 
       [data-style="win98"] .top-app-bar {
@@ -2607,7 +2820,7 @@
       }
 
       [data-style="classic"][data-theme="dark"] body {
-        background: #0f1418 !important;
+        background-color: #0f1418 !important;
         color: #e4e4e4;
       }
 
@@ -2764,7 +2977,7 @@
       }
 
       [data-style="win98"][data-theme="dark"] body {
-        background: #000000;
+        background-color: #000000;
         color: #ffffff;
       }
 
@@ -2941,6 +3154,30 @@
         border-bottom-color: #101010;
         box-shadow: 0 1px 0 #7a7a7a;
       }
+
+      /* ============ 深色 + 模糊：面板降透明度才看得出磨砂 ============ */
+      [data-blur="on"][data-style="classic"][data-theme="dark"] .container,
+      [data-blur="on"][data-style="classic"][data-theme="dark"] .top-app-bar {
+        background: rgba(27, 33, 38, 0.72);
+      }
+
+      [data-blur="on"][data-style="classic"][data-theme="dark"] .left-noise {
+        background: rgba(27, 33, 38, 0.66);
+      }
+
+      [data-blur="on"][data-style="classic"][data-theme="dark"] .stat-box {
+        background: rgba(31, 42, 36, 0.8);
+      }
+
+      [data-blur="on"][data-style="win98"][data-theme="dark"] .container,
+      [data-blur="on"][data-style="win98"][data-theme="dark"] .left-noise,
+      [data-blur="on"][data-style="win98"][data-theme="dark"] .right-stats,
+      [data-blur="on"][data-style="win98"][data-theme="dark"] .scene-container,
+      [data-blur="on"][data-style="win98"][data-theme="dark"] .history-chart {
+        background: rgba(43, 43, 43, 0.8);
+      }
+
+}
     </style>
   </head>
   <body>
@@ -2954,6 +3191,21 @@
           var st = localStorage.getItem("md3-style");
           if (st === "md3" || st === "classic" || st === "win98") {
             document.documentElement.setAttribute("data-style", st);
+          }
+          var wp = localStorage.getItem("md3-wallpaper");
+          if (wp) {
+            document.documentElement.style.setProperty("--bg-image", wp);
+            document.documentElement.setAttribute("data-wallpaper", "custom");
+          }
+          if (localStorage.getItem("md3-legacy-blur") === "1") {
+            document.documentElement.setAttribute("data-blur", "on");
+          }
+          var uc = localStorage.getItem("md3-custom-css");
+          if (uc) {
+            var stEl = document.createElement("style");
+            stEl.id = "userCss";
+            stEl.textContent = uc;
+            document.head.appendChild(stEl);
           }
         } catch (e) {}
       })();
@@ -3052,7 +3304,7 @@
           <button class="icon-btn close-modal" id="closeSettingsBtn" aria-label="关闭">✕</button>
         </div>
         <div class="settings-grid">
-          <div class="setting-item">
+          <div class="setting-item setting-item--wide">
             <div class="setting-label">
               <span>🎨 界面风格</span>
               <span id="styleNameValue">MD3 火力全开</span>
@@ -3111,6 +3363,44 @@
               <span id="surfaceAlphaValue">70</span>
             </div>
             <input type="range" id="surfaceAlpha" min="30" max="100" value="70" step="1" />
+          </div>
+          <div class="setting-item setting-item--wide">
+            <div class="setting-label">
+              <span>🖼️ 壁纸</span>
+              <span id="wallpaperName">随机风景</span>
+            </div>
+            <div class="wallpaper-grid" id="wallpaperGrid"></div>
+            <input
+              class="wp-url"
+              id="wallpaperUrl"
+              type="text"
+              inputmode="url"
+              placeholder="或粘贴图片地址，回车应用"
+            />
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>✨ 98 / 经典 也使用模糊</span>
+              <label class="switch">
+                <input type="checkbox" id="legacyBlur" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="setting-item setting-item--wide">
+            <div class="setting-label">
+              <span>🧩 自定义 CSS（慎用）</span>
+            </div>
+            <textarea
+              class="css-input"
+              id="customCss"
+              spellcheck="false"
+              placeholder="例如：h1 { color: #e91e63 }"
+            ></textarea>
+            <div class="css-actions">
+              <button class="btn btn--text" id="clearCssBtn" type="button">清空</button>
+            </div>
+            <span class="css-warn">语法写错可能把界面搞乱，清空或 Ctrl+F5 即可恢复。</span>
           </div>
         </div>
       </div>
@@ -4215,6 +4505,183 @@
             } catch (e) {}
           });
         });
+
+        /* ========== 2.6 壁纸 ========== */
+        var WP_KEY = "md3-wallpaper";
+        var WP_PRESETS = [
+          {
+            id: "default",
+            name: "随机风景",
+            value: 'url("https://uapis.cn/api/v1/random/image?category=landscape")',
+          },
+          { id: "dawn", name: "晨雾", value: "linear-gradient(160deg,#dfe9f3 0%,#ffffff 55%,#c7d4de 100%)" },
+          { id: "forest", name: "林间", value: "linear-gradient(160deg,#0f3d2e 0%,#2f6b4f 55%,#8fbf9f 100%)" },
+          { id: "dusk", name: "暮色", value: "linear-gradient(160deg,#241143 0%,#4b2e83 45%,#8ba0e0 100%)" },
+          { id: "sea", name: "海盐", value: "linear-gradient(160deg,#89f7fe 0%,#66a6ff 100%)" },
+          { id: "night", name: "深夜", value: "linear-gradient(160deg,#0f2027 0%,#203a43 50%,#2c5364 100%)" },
+          { id: "paper", name: "纸质", value: "linear-gradient(160deg,#f7f3e8 0%,#ece4d3 60%,#ded2ba 100%)" },
+        ];
+
+        var wpGrid = document.getElementById("wallpaperGrid");
+        var wpName = document.getElementById("wallpaperName");
+        var wpUrl = document.getElementById("wallpaperUrl");
+
+        function markWallpaper(current) {
+          Array.prototype.forEach.call(
+            wpGrid ? wpGrid.children : [],
+            function (el) {
+              el.classList.toggle("active", el.dataset.wp === current);
+            }
+          );
+        }
+
+        function applyWallpaper(id, value, customName) {
+          if (id === "default") {
+            root.style.removeProperty("--bg-image");
+            root.removeAttribute("data-wallpaper");
+            try {
+              localStorage.removeItem(WP_KEY);
+            } catch (e) {}
+          } else {
+            root.style.setProperty("--bg-image", value);
+            root.setAttribute("data-wallpaper", "custom");
+            try {
+              localStorage.setItem(WP_KEY, value);
+            } catch (e) {}
+          }
+          markWallpaper(id === "url" ? "" : id);
+          if (wpName) {
+            if (id === "url") wpName.textContent = customName || "自定义";
+            else {
+              var p = WP_PRESETS.filter(function (x) {
+                return x.id === id;
+              })[0];
+              wpName.textContent = p ? p.name : "自定义";
+            }
+          }
+        }
+
+        if (wpGrid) {
+          WP_PRESETS.forEach(function (p) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "wp-swatch";
+            b.dataset.wp = p.id;
+            b.title = p.name;
+            b.style.backgroundImage = p.value;
+            if (p.id === "default") {
+              b.style.backgroundImage =
+                'url("https://uapis.cn/api/v1/random/image?category=landscape")';
+            }
+            b.addEventListener("click", function () {
+              applyWallpaper(p.id, p.value);
+            });
+            wpGrid.appendChild(b);
+          });
+
+          var savedWp = null;
+          try {
+            savedWp = localStorage.getItem(WP_KEY);
+          } catch (e) {}
+          if (savedWp) {
+            var hit = WP_PRESETS.filter(function (x) {
+              return x.value === savedWp;
+            })[0];
+            markWallpaper(hit ? hit.id : "");
+            if (wpName) {
+              wpName.textContent = hit
+                ? hit.name
+                : /^url\(/.test(savedWp)
+                ? "自定义图片"
+                : "自定义";
+            }
+            if (wpUrl && !hit) wpUrl.value = savedWp.replace(/^url\(["']?|["']?\)$/g, "");
+          } else {
+            markWallpaper("default");
+          }
+        }
+
+        if (wpUrl) {
+          var applyUrl = function () {
+            var v = (wpUrl.value || "").trim();
+            if (!v) return;
+            var val = /^(url\(|linear-gradient|radial-gradient)/i.test(v)
+              ? v
+              : 'url("' + v.replace(/"/g, '\\"') + '")';
+            applyWallpaper("url", val, "自定义图片");
+          };
+          wpUrl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              applyUrl();
+            }
+          });
+          wpUrl.addEventListener("change", applyUrl);
+        }
+
+        /* ========== 2.7 98 / 经典 也使用模糊 ========== */
+        var legacyBlur = document.getElementById("legacyBlur");
+        var BLUR_KEY = "md3-legacy-blur";
+
+        function applyLegacyBlur(on) {
+          if (on) root.setAttribute("data-blur", "on");
+          else root.removeAttribute("data-blur");
+          if (legacyBlur) legacyBlur.checked = !!on;
+          try {
+            localStorage.setItem(BLUR_KEY, on ? "1" : "0");
+          } catch (e) {}
+        }
+
+        if (legacyBlur) {
+          var savedBlur = null;
+          try {
+            savedBlur = localStorage.getItem(BLUR_KEY);
+          } catch (e) {}
+          legacyBlur.checked = savedBlur === "1";
+          if (savedBlur === "1") root.setAttribute("data-blur", "on");
+          legacyBlur.addEventListener("change", function () {
+            applyLegacyBlur(legacyBlur.checked);
+          });
+        }
+
+        /* ========== 2.8 自定义 CSS ========== */
+        var cssInput = document.getElementById("customCss");
+        var clearCssBtn = document.getElementById("clearCssBtn");
+        var CSS_KEY = "md3-custom-css";
+        var cssTimer = null;
+
+        function writeUserCss(text) {
+          var el = document.getElementById("userCss");
+          if (!el) {
+            el = document.createElement("style");
+            el.id = "userCss";
+            document.head.appendChild(el);
+          }
+          el.textContent = text || "";
+          try {
+            if (text) localStorage.setItem(CSS_KEY, text);
+            else localStorage.removeItem(CSS_KEY);
+          } catch (e) {}
+        }
+
+        if (cssInput) {
+          try {
+            cssInput.value = localStorage.getItem(CSS_KEY) || "";
+          } catch (e) {}
+          cssInput.addEventListener("input", function () {
+            clearTimeout(cssTimer);
+            cssTimer = setTimeout(function () {
+              writeUserCss(cssInput.value);
+            }, 350);
+          });
+        }
+
+        if (clearCssBtn) {
+          clearCssBtn.addEventListener("click", function () {
+            if (cssInput) cssInput.value = "";
+            writeUserCss("");
+          });
+        }
 
         /* ========== 3. 界面通透度 ========== */
         var alphaInput = document.getElementById("surfaceAlpha");
