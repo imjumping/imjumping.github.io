@@ -1737,6 +1737,8 @@
 
       .style-opt {
         flex: 1 1 0;
+        white-space: nowrap;
+        min-width: 0;
         height: 34px;
         border: none;
         background: transparent;
@@ -3180,6 +3182,352 @@
         background: rgba(43, 43, 43, 0.8);
       }
 
+      /* ============================================================
+         经典风：音量条搬进卡片、横向；原生控件；设置浮层；无波纹
+         ============================================================ */
+      [data-style="classic"] .container .left-noise {
+        order: 0;
+        width: 100%;
+        max-width: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 0;
+        margin: 6px 0 0;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+
+      [data-style="classic"] .left-noise .noise-visualizer {
+        flex: 1 1 auto;
+        width: auto;
+        height: 18px;
+        border-radius: 9px;
+        background: #e6e6e6;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+      }
+
+      [data-style="classic"] .noise-visualizer .noise-fill {
+        left: 0;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        width: 0;
+        height: 100% !important;
+        border-radius: 9px;
+        background: linear-gradient(to right, #4caf50, #8bc34a) !important;
+        transition: width 0.1s linear;
+      }
+
+      [data-style="classic"] .noise-indicator {
+        left: 0;
+        right: auto;
+        top: 0 !important;
+        bottom: 0;
+        width: 3px;
+        height: auto;
+        border-radius: 2px;
+        background: #333333;
+        box-shadow: none;
+        transform: none;
+        transition: left 0.08s linear;
+      }
+
+      [data-style="classic"] .noise-threshold {
+        left: 0;
+        right: auto;
+        top: 0 !important;
+        bottom: 0;
+        width: 0;
+        height: auto;
+        border-top: none;
+        border-left: 2px dashed #e6a23c;
+        transition: left 0.08s linear;
+      }
+
+      [data-style="classic"] .left-noise .mode-text {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      /* 经典风：不要 MD3 波纹 */
+      [data-style="classic"] .md3-ripple {
+        display: none !important;
+      }
+
+      /* 经典风：开关 / 滑条用浏览器原生样式，无动画 */
+      [data-style="classic"] input[type="range"],
+      [data-style="classic"] input[type="checkbox"] {
+        all: revert;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      [data-style="classic"] input[type="range"]::-webkit-slider-runnable-track,
+      [data-style="classic"] input[type="range"]::-webkit-slider-thumb,
+      [data-style="classic"] input[type="range"]::-moz-range-track,
+      [data-style="classic"] input[type="range"]::-moz-range-thumb {
+        all: revert;
+      }
+
+      [data-style="classic"] .switch {
+        width: auto;
+        height: auto;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      [data-style="classic"] .switch .slider {
+        display: none;
+      }
+
+      [data-style="classic"] .switch input {
+        position: static;
+        opacity: 1;
+        width: auto;
+        height: auto;
+        margin: 0;
+      }
+
+      /* 经典风：设置变成按钮下方的浮层（非模态） */
+      [data-style="classic"] #settingsModal {
+        display: block;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 0;
+        transition: none;
+      }
+
+      [data-style="classic"] #settingsModal .modal-card {
+        position: absolute;
+        margin: 0;
+        width: 380px;
+        max-width: calc(100vw - 16px);
+        max-height: 68vh;
+        overflow-y: auto;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transform: none;
+        opacity: 1;
+        transition: none;
+      }
+
+      [data-style="classic"] #settingsModal .settings-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      [data-style="classic"] #settingsModal .setting-item--wide {
+        grid-column: auto;
+      }
+
+      /* ============================================================
+         最丑陋风格：全部退回浏览器默认
+         ============================================================ */
+      [data-style="ugly"] {
+        --alpha-card: 1;
+        --alpha-panel: 1;
+        --alpha-strong: 100%;
+        --bg-image: none;
+        --bg-fallback: #ffffff;
+        --primary: #0000ee;
+        --on-primary: #ffffff;
+      }
+
+      [data-style="ugly"] body {
+        background-color: #ffffff !important;
+        color: #000000;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 16px;
+        text-align: left;
+      }
+
+      [data-style="ugly"] body::before {
+        display: none;
+      }
+
+      [data-style="ugly"] .container,
+      [data-style="ugly"] .left-noise,
+      [data-style="ugly"] .right-stats,
+      [data-style="ugly"] .top-app-bar,
+      [data-style="ugly"] .scene-container,
+      [data-style="ugly"] .history-chart,
+      [data-style="ugly"] .modal-card,
+      [data-style="ugly"] .credit-link,
+      [data-style="ugly"] .setting-item,
+      [data-style="ugly"] .achievement,
+      [data-style="ugly"] .style-switch {
+        background: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        padding: 0;
+      }
+
+      [data-style="ugly"] button,
+      [data-style="ugly"] input,
+      [data-style="ugly"] textarea,
+      [data-style="ugly"] select {
+        all: revert !important;
+      }
+
+      [data-style="ugly"] .mode-btn::before,
+      [data-style="ugly"] .btn::before,
+      [data-style="ugly"] .btn::after {
+        content: none !important;
+      }
+
+      [data-style="ugly"] .brand-mark,
+      [data-style="ugly"] .segmented,
+      [data-style="ugly"] .progress-container,
+      [data-style="ugly"] .noise-visualizer,
+      [data-style="ugly"] .noise-fill,
+      [data-style="ugly"] .toast {
+        background: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      [data-style="ugly"] .progress-bar {
+        background: #000000 !important;
+        border-radius: 0 !important;
+      }
+
+      [data-style="ugly"] .noise-fill {
+        background: #000000 !important;
+      }
+
+      [data-style="ugly"] .toast {
+        color: #000000;
+      }
+
+      [data-style="ugly"] h1 {
+        all: revert;
+        font-size: 2em;
+        margin: 0.67em 0;
+      }
+
+      [data-style="ugly"] .stat-box > div:first-child,
+      [data-style="ugly"] .stat-box > div:last-child,
+      [data-style="ugly"] .top-app-bar__title,
+      [data-style="ugly"] .top-app-bar__subtitle,
+      [data-style="ugly"] .mode-hint,
+      [data-style="ugly"] .sub {
+        all: revert;
+      }
+
+      [data-style="ugly"] * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      [data-style="ugly"] .md3-ripple {
+        display: none !important;
+      }
+
+      [data-style="ugly"] .switch .slider {
+        display: none;
+      }
+
+      [data-style="ugly"] .switch input {
+        position: static;
+        opacity: 1;
+        width: auto;
+        height: auto;
+      }
+
+      /* 丑陋风：保证功能结构不被 revert 打散 */
+      [data-style="ugly"] .modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.3);
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      [data-style="ugly"] .modal-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      [data-style="ugly"] .main-layout {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 16px;
+        max-width: 1200px;
+        margin: 8px auto 0;
+      }
+
+      [data-style="ugly"] .scene-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        min-height: 200px;
+      }
+
+      [data-style="ugly"] .progress-container {
+        height: 16px;
+        background: #dddddd;
+        margin: 8px 0;
+      }
+
+      [data-style="ugly"] .progress-bar {
+        height: 100%;
+        background: #4caf50;
+      }
+
+      [data-style="ugly"] .right-stats {
+        display: flex;
+        flex-direction: column;
+        width: 160px;
+      }
+
+      [data-style="ugly"] .left-noise {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100px;
+      }
+
+      [data-style="ugly"] .noise-visualizer {
+        position: relative;
+        width: 40px;
+        height: 180px;
+        background: #eeeeee;
+        overflow: hidden;
+      }
+
+      [data-style="ugly"] .noise-fill {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #4caf50;
+      }
+
+      [data-style="ugly"] .top-app-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 1072px;
+        margin: 8px auto 0;
+      }
+
 }
     </style>
   </head>
@@ -3316,6 +3664,7 @@
               <button class="style-opt active" data-style-opt="md3" type="button" role="tab">MD3</button>
               <button class="style-opt" data-style-opt="classic" type="button" role="tab">经典</button>
               <button class="style-opt" data-style-opt="win98" type="button" role="tab">98</button>
+              <button class="style-opt" data-style-opt="ugly" type="button" role="tab">最丑</button>
             </div>
           </div>
           <div class="setting-item">
@@ -3386,6 +3735,15 @@
               <span>✨ 98 / 经典 也使用模糊</span>
               <label class="switch">
                 <input type="checkbox" id="legacyBlur" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>🎬 种树时播放开场动画</span>
+              <label class="switch">
+                <input type="checkbox" id="introAnim" checked />
                 <span class="slider"></span>
               </label>
             </div>
@@ -3673,7 +4031,7 @@
             ? settings.threshold
             : settings.readingThreshold;
         // 竖向条：使用 top（从上到下），阈值为 bottom 百分比 -> top = 100 - thr
-        noiseThresholdLine.style.top = 100 - thr + "%";
+        if (document.documentElement.getAttribute("data-style") === "classic") { noiseThresholdLine.style.left = thr + "%"; noiseThresholdLine.style.top = ""; } else { noiseThresholdLine.style.top = 100 - thr + "%"; noiseThresholdLine.style.left = ""; }
       }
 
       function applyBlur() {
@@ -4036,6 +4394,7 @@
 
       // -------------- 华丽的过场特效逻辑 --------------
       function triggerStartEffects(buttonElement) {
+        if (localStorage.getItem("md3-intro-anim") === "0") return;
         // 1. 按钮爆开发射粒子
         const rect = buttonElement.getBoundingClientRect();
         const originX = rect.left + rect.width / 2;
@@ -4148,8 +4507,8 @@
           let level = Math.min(100, Math.round(avg));
           noiseLevelSpan.textContent = level;
           // 竖向：设置指示器位置（top），并设置填充高度
-          noiseIndicator.style.top = 100 - level + "%";
-          if (noiseFill) noiseFill.style.height = level + "%";
+          if (document.documentElement.getAttribute("data-style") === "classic") { noiseIndicator.style.left = level + "%"; noiseIndicator.style.top = ""; } else { noiseIndicator.style.top = 100 - level + "%"; noiseIndicator.style.left = ""; }
+          if (noiseFill) { if (document.documentElement.getAttribute("data-style") === "classic") { noiseFill.style.width = level + "%"; noiseFill.style.height = ""; } else { noiseFill.style.height = level + "%"; noiseFill.style.width = ""; } }
           // 视觉渐变：当声音较大时顶部表现为红色（noiseFill 使用从绿到红的渐变）
           if (currentMode === "quiet") handleQuietMode(level);
           else handleReadingMode(level);
@@ -4480,12 +4839,32 @@
           md3: "MD3 火力全开",
           classic: "AI 经典风",
           win98: "98 风",
+          ugly: "最丑陋风格",
         };
         var styleOpts = document.querySelectorAll(".style-opt");
         var styleLabel = document.getElementById("styleNameValue");
 
+        // 经典风把音量条搬进卡片（进度条下方），其它风格放回原处
+        var noisePanel = document.querySelector(".left-noise");
+        var noiseHome = noisePanel
+          ? { parent: noisePanel.parentNode, next: noisePanel.nextSibling }
+          : null;
+
+        function placeNoisePanel(style) {
+          if (!noisePanel) return;
+          var container = document.querySelector(".container");
+          var scene = document.getElementById("sceneContainer");
+          if (style === "classic" && container && scene) {
+            container.insertBefore(noisePanel, scene);
+          } else if (noiseHome && noiseHome.parent) {
+            noiseHome.parent.insertBefore(noisePanel, noiseHome.next);
+          }
+        }
+
         function applyStyle(name) {
           root.setAttribute("data-style", name);
+          placeNoisePanel(name);
+          positionSettingsCard();
           Array.prototype.forEach.call(styleOpts, function (b) {
             b.classList.toggle("active", b.dataset.styleOpt === name);
           });
@@ -4688,6 +5067,53 @@
           clearCssBtn.addEventListener("click", function () {
             if (cssInput) cssInput.value = "";
             writeUserCss("");
+          });
+        }
+
+        /* ========== 2.9 经典风：设置改为按钮下方的浮层 ========== */
+        var settingsBtn = document.getElementById("openSettingsBtn");
+        var settingsModal = document.getElementById("settingsModal");
+
+        function positionSettingsCard() {
+          if (!settingsModal) return;
+          var card = settingsModal.querySelector(".modal-card");
+          if (!card) return;
+          if (root.getAttribute("data-style") !== "classic") {
+            card.style.top = "";
+            card.style.left = "";
+            return;
+          }
+          if (!settingsBtn || !settingsModal.classList.contains("active")) return;
+          var r = settingsBtn.getBoundingClientRect();
+          var w = card.offsetWidth || 380;
+          var left = r.right - w;
+          left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+          card.style.top = r.bottom + 10 + "px";
+          card.style.left = left + "px";
+        }
+
+        if (settingsBtn) {
+          settingsBtn.addEventListener("click", function () {
+            requestAnimationFrame(positionSettingsCard);
+            setTimeout(positionSettingsCard, 60);
+          });
+        }
+        window.addEventListener("resize", positionSettingsCard);
+
+        /* ========== 2.10 开场动画开关 ========== */
+        var introAnim = document.getElementById("introAnim");
+        var INTRO_KEY = "md3-intro-anim";
+
+        if (introAnim) {
+          var savedIntro = null;
+          try {
+            savedIntro = localStorage.getItem(INTRO_KEY);
+          } catch (e) {}
+          introAnim.checked = savedIntro !== "0";
+          introAnim.addEventListener("change", function () {
+            try {
+              localStorage.setItem(INTRO_KEY, introAnim.checked ? "1" : "0");
+            } catch (e) {}
           });
         }
 
