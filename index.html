@@ -103,7 +103,7 @@
         --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
 
         /* ---- misc ---- */
-        --blur-amount: 10px;
+        --blur-amount: 12px;
 
         /* ---- motion: MD3 官方 easing / duration 令牌 ---- */
         --ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
@@ -126,9 +126,10 @@
         --spring-spatial: var(--ease-standard);
         --spring-soft: var(--ease-standard-decelerate);
 
-        /* ---- 表面通透度（设置面板可调）---- */
-        --alpha-card: 0.78;
-        --alpha-panel: 0.72;
+        /* ---- 表面通透度（设置面板可调，默认 70）---- */
+        --alpha-card: 0.7;
+        --alpha-panel: 0.64;
+        --alpha-strong: calc(var(--alpha-card) * 100% + 12%);
         --shape-press: 24px;
       }
 
@@ -855,7 +856,13 @@
         align-content: flex-end;
         gap: 8px;
         border-radius: 32px;
-        background: var(--scene-surface);
+        background: color-mix(
+          in srgb,
+          var(--scene-surface) var(--alpha-strong),
+          transparent
+        );
+        backdrop-filter: blur(calc(var(--blur-amount) * 0.6));
+        -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 0.6));
         border: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent);
       }
 
@@ -910,7 +917,7 @@
         border-radius: var(--shape-lg);
         background: color-mix(
           in srgb,
-          var(--surface-container-highest) 92%,
+          var(--surface-container-highest) var(--alpha-strong),
           transparent
         );
         border: 1px solid color-mix(in srgb, var(--outline-variant) 45%, transparent);
@@ -1032,7 +1039,14 @@
         max-height: 86vh;
         overflow-y: auto;
         padding: 24px;
-        background: var(--surface-container-high);
+        background: color-mix(
+          in srgb,
+          var(--surface-container-high) var(--alpha-strong),
+          transparent
+        );
+        backdrop-filter: blur(calc(var(--blur-amount) * 1.6)) saturate(130%);
+        -webkit-backdrop-filter: blur(calc(var(--blur-amount) * 1.6))
+          saturate(130%);
         color: var(--on-surface);
         border-radius: var(--shape-xl);
         box-shadow: var(--elev-3);
@@ -1082,7 +1096,7 @@
         border-radius: var(--shape-lg);
         background: color-mix(
           in srgb,
-          var(--surface-container-lowest) 62%,
+          var(--surface-container-lowest) var(--alpha-strong),
           transparent
         );
       }
@@ -1233,7 +1247,11 @@
         margin: 8px 0;
         padding: 14px;
         border-radius: var(--shape-lg);
-        background: var(--surface-container-highest);
+        background: color-mix(
+          in srgb,
+          var(--surface-container-highest) var(--alpha-strong),
+          transparent
+        );
         text-align: left;
       }
 
@@ -1324,6 +1342,21 @@
         color: #fff5f4;
       }
 
+      /* ---------- 主题切换：圆形揭示 ---------- */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+
+      ::view-transition-old(root) {
+        z-index: 1;
+      }
+
+      ::view-transition-new(root) {
+        z-index: 2;
+      }
+
       /* ---------- 右下角署名 ---------- */
       .credit-link {
         position: fixed;
@@ -1395,13 +1428,9 @@
       }
 
       /* ---------- start transition ---------- */
+      /* 点击 emoji 爆散动画已移除 */
       .burst-particle {
-        position: fixed;
-        pointer-events: none;
-        z-index: 99999;
-        font-size: 24px;
-        transition: transform 0.8s cubic-bezier(0.1, 0.8, 0.3, 1),
-          opacity 0.8s ease-out;
+        display: none !important;
       }
 
       .cinema-transition-overlay {
@@ -1730,16 +1759,16 @@
           <div class="setting-item">
             <div class="setting-label">
               <span>🌀 背景模糊度</span>
-              <span id="blurValue">10</span>
+              <span id="blurValue">12</span>
             </div>
-            <input type="range" id="blurSlider" min="0" max="20" value="10" step="0.5" />
+            <input type="range" id="blurSlider" min="0" max="20" value="12" step="0.5" />
           </div>
           <div class="setting-item">
             <div class="setting-label">
               <span>🫧 界面通透度</span>
-              <span id="surfaceAlphaValue">78</span>
+              <span id="surfaceAlphaValue">70</span>
             </div>
-            <input type="range" id="surfaceAlpha" min="30" max="100" value="78" step="1" />
+            <input type="range" id="surfaceAlpha" min="30" max="100" value="70" step="1" />
           </div>
         </div>
       </div>
@@ -1816,7 +1845,7 @@
         saplingTime: 5,
         saplingsPerTree: 10,
         enableSounds: true,
-        blur: 10,
+        blur: 12,
       };
 
       const scenes = {
@@ -2531,7 +2560,7 @@
           settings.saplingTime = p.saplingTime ?? 5;
           settings.saplingsPerTree = p.saplingsPerTree ?? 10;
           settings.enableSounds = p.enableSounds !== false;
-          settings.blur = p.blur ?? 10;
+          settings.blur = p.blur ?? 12;
         }
         thresholdSlider.value = settings.threshold;
         thresholdVal.textContent = settings.threshold;
@@ -2735,10 +2764,54 @@
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             var next = currentTheme() === "dark" ? "light" : "dark";
-            try {
-              localStorage.setItem("md3-theme", next);
-            } catch (e) {}
-            applyTheme(next);
+            var committed = false;
+            var commit = function () {
+              if (committed) return;
+              committed = true;
+              applyTheme(next);
+              try {
+                localStorage.setItem("md3-theme", next);
+              } catch (e) {}
+            };
+
+            var reduce =
+              window.matchMedia &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (!document.startViewTransition || reduce) {
+              commit();
+              return;
+            }
+
+            // 从按钮中心扩散的圆形揭示
+            var rect = themeBtn.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2;
+            var cy = rect.top + rect.height / 2;
+            var radius = Math.hypot(
+              Math.max(cx, window.innerWidth - cx),
+              Math.max(cy, window.innerHeight - cy)
+            );
+
+            var transition = document.startViewTransition(commit);
+            // 兜底：若过渡机制未能在下一帧执行回调，也保证主题成功切换
+            setTimeout(commit, 400);
+            transition.ready
+              .then(function () {
+                document.documentElement.animate(
+                  {
+                    clipPath: [
+                      "circle(0px at " + cx + "px " + cy + "px)",
+                      "circle(" + radius + "px at " + cx + "px " + cy + "px)",
+                    ],
+                  },
+                  {
+                    duration: 650,
+                    easing: "cubic-bezier(0.2, 0, 0, 1)",
+                    pseudoElement: "::view-transition-new(root)",
+                  }
+                );
+              })
+              .catch(function () {});
           });
         }
 
