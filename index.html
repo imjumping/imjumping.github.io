@@ -6,6 +6,18 @@
       name="viewport"
       content="width=device-width, initial-scale=1, user-scalable=no"
     />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" />
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;display=swap" />
+    <noscript>
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" />
+      <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;display=swap" />
+    </noscript>
     <link rel="icon" href="favicon.ico" />
     <meta name="theme-color" content="#F7FBF2" />
     <title>安静种树，但喊叫也可</title>
@@ -23,6 +35,16 @@
         -webkit-tap-highlight-color: transparent;
         box-sizing: border-box;
         user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      button,
+      .btn,
+      .icon-btn,
+      .mode-btn,
+      .switch {
+        touch-action: manipulation;
       }
 
       :root {
@@ -60,7 +82,8 @@
         --scrim: #000000;
 
         --scene-surface: #e9f4e0;
-        --bg-scrim: rgba(247, 251, 242, 0.74);
+        --bg-brightness: 1.18;
+        --bg-scrim: rgba(247, 251, 242, 0.8);
 
         /* ---- elevation ---- */
         --elev-0: none;
@@ -94,7 +117,7 @@
         /* ---- expressive translucent surfaces ---- */
         --alpha-card: 0.74;
         --alpha-panel: 0.66;
-        --shape-press: 12px;
+        --shape-press: 24px;
       }
 
       [data-theme="dark"] {
@@ -131,7 +154,8 @@
         --scrim: #000000;
 
         --scene-surface: #1b2b1c;
-        --bg-scrim: rgba(9, 12, 8, 0.82);
+        --bg-brightness: 1.22;
+        --bg-scrim: rgba(9, 12, 8, 0.8);
 
         --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
         --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
@@ -171,7 +195,8 @@
           --inverse-surface: #e1e4db;
           --inverse-on-surface: #2e322b;
           --scene-surface: #1b2b1c;
-        --bg-scrim: rgba(9, 12, 8, 0.82);
+        --bg-brightness: 1.22;
+        --bg-scrim: rgba(9, 12, 8, 0.8);
 
           --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
           --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
@@ -190,8 +215,9 @@
         min-height: 100vh;
         text-align: center;
         color: var(--on-surface);
-        font-family: "Roboto", "Noto Sans SC", "OPPO Sans 4.0", "PingFang SC",
-          "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: "Google Sans", "OPPO Sans 4.0", "Segoe UI",
+          "Noto Color Emoji", "Segoe UI Emoji", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
         font-size: 14px;
         line-height: 1.5;
         background: url(https://uapis.cn/api/v1/random/image?category=landscape)
@@ -205,6 +231,8 @@
         position: fixed;
         inset: 0;
         background: var(--bg-scrim);
+        backdrop-filter: brightness(var(--bg-brightness)) saturate(1.06);
+        -webkit-backdrop-filter: brightness(var(--bg-brightness)) saturate(1.06);
         z-index: 0;
         pointer-events: none;
       }
@@ -332,6 +360,7 @@
 
       /* ---------- icon button ---------- */
       .icon-btn {
+        --ripple-ink: color-mix(in srgb, var(--primary) 30%, transparent);
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -355,7 +384,9 @@
 
       .icon-btn:active {
         border-radius: var(--shape-press);
-        transform: scale(0.92);
+        transform: scale(0.93);
+        transition: border-radius 260ms var(--spring-spatial),
+          transform 260ms var(--spring-spatial);
       }
 
       .icon-btn::after,
@@ -384,19 +415,34 @@
         opacity: 0.12;
       }
 
+      /* 新 MD3 触点反馈：中心实、边缘透明的径向渐变圆 */
       .md3-ripple {
         position: absolute;
         border-radius: 50%;
-        background: currentColor;
-        opacity: 0.22;
-        transform: scale(0);
-        animation: md3Ripple 0.55s var(--ease-standard) forwards;
+        background: radial-gradient(
+          circle at center,
+          var(--ripple-ink) 0%,
+          color-mix(in srgb, var(--ripple-ink) 46%, transparent) 22%,
+          color-mix(in srgb, var(--ripple-ink) 14%, transparent) 46%,
+          transparent 66%
+        );
+        opacity: 1;
+        transform: scale(0.2);
+        animation: md3Ripple 620ms var(--spring-soft) forwards;
         pointer-events: none;
         z-index: 0;
+        will-change: transform, opacity;
       }
 
       @keyframes md3Ripple {
-        to {
+        0% {
+          transform: scale(0.2);
+          opacity: 0.95;
+        }
+        55% {
+          opacity: 0.55;
+        }
+        100% {
           transform: scale(1);
           opacity: 0;
         }
@@ -431,6 +477,7 @@
       .btn--filled {
         background: var(--primary);
         color: var(--on-primary);
+        --ripple-ink: rgba(255, 255, 255, 0.55);
       }
       .btn--filled:hover {
         box-shadow: var(--elev-1);
@@ -439,6 +486,7 @@
       .btn--tonal {
         background: var(--secondary-container);
         color: var(--on-secondary-container);
+        --ripple-ink: rgba(255, 255, 255, 0.6);
       }
       .btn--tonal:hover {
         box-shadow: var(--elev-1);
@@ -448,6 +496,7 @@
         background: transparent;
         color: var(--primary);
         border: 1px solid var(--outline);
+        --ripple-ink: color-mix(in srgb, var(--primary) 34%, transparent);
       }
       .btn--outlined:hover {
         background: color-mix(in srgb, var(--primary) 8%, transparent);
@@ -457,13 +506,15 @@
         background: transparent;
         color: var(--primary);
         padding: 0 16px;
+        --ripple-ink: color-mix(in srgb, var(--primary) 34%, transparent);
       }
 
-      /* M3 Expressive：按压时形状变形（pill → 12px 圆角）*/
+      /* M3 Expressive：按压时轻微收圆（pill → 24px），不做直角突变 */
       .btn:not(:disabled):active {
         border-radius: var(--shape-press);
-        transform: scale(0.96);
-        transition-duration: var(--dur-fast);
+        transform: scale(0.97);
+        transition: border-radius 260ms var(--spring-spatial),
+          transform 260ms var(--spring-spatial);
       }
 
       .btn:disabled,
@@ -532,7 +583,7 @@
       #noiseLevel {
         display: block;
         text-align: center;
-        font-family: "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
         font-variant-numeric: tabular-nums;
         font-size: 13px;
         font-weight: 500;
@@ -657,6 +708,7 @@
       }
 
       .mode-btn {
+        --ripple-ink: color-mix(in srgb, var(--on-surface) 26%, transparent);
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -688,6 +740,7 @@
       .mode-btn.active {
         background: var(--secondary-container);
         color: var(--on-secondary-container);
+        --ripple-ink: rgba(255, 255, 255, 0.6);
       }
 
       .mode-btn::before {
@@ -2578,6 +2631,24 @@
           Array.prototype.forEach.call(ranges, syncRange);
         }, 300);
 
+        // 触摸屏长按 / 右键：不出上下文菜单（输入框除外，保证可粘贴）
+        document.addEventListener(
+          "contextmenu",
+          function (e) {
+            var t = e.target;
+            if (t && t.closest && t.closest("input, textarea")) return;
+            e.preventDefault();
+          },
+          { passive: false }
+        );
+
+        // 网络字体到达后实时替换（Google Sans → 备用 OPPO Sans / Segoe UI）
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            root.classList.add("fonts-ready");
+          });
+        }
+
         // 涟漪
         var rippleTargets = ".btn, .icon-btn, .mode-btn, .close-modal";
         document.addEventListener("pointerdown", function (e) {
@@ -2585,7 +2656,7 @@
             e.target && e.target.closest ? e.target.closest(rippleTargets) : null;
           if (!target || target.disabled) return;
           var rect = target.getBoundingClientRect();
-          var size = Math.max(rect.width, rect.height) * 2.2;
+          var size = Math.min(rect.width, rect.height) * 1.8;
           var ripple = document.createElement("span");
           ripple.className = "md3-ripple";
           ripple.style.width = size + "px";
