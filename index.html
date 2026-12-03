@@ -1614,6 +1614,890 @@
           line-height: 34px;
         }
       }
+
+      /* ============================================================
+         界面风格主题包
+         1) [data-style="md3"]      MD3 火力全开（默认，见上）
+         2) [data-style="classic"]  AI 经典风（原版种树游戏的视觉）
+         3) [data-style="win98"]    98 风（上世纪 Windows）
+         ============================================================ */
+
+      /* ---------- 风格切换控件 ---------- */
+      .style-switch {
+        display: flex;
+        border: 1px solid var(--outline);
+        border-radius: var(--shape-full);
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .style-opt {
+        flex: 1 1 0;
+        height: 34px;
+        border: none;
+        background: transparent;
+        color: var(--on-surface-variant);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        transition: background-color var(--dur-short2) var(--ease-standard),
+          color var(--dur-short2) var(--ease-standard);
+      }
+
+      .style-opt + .style-opt {
+        border-left: 1px solid var(--outline);
+      }
+
+      .style-opt.active {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+        font-weight: 700;
+      }
+
+      /* ============================================================
+         一、AI 经典风 —— 还原原版：绿色胶囊按钮 + 磨砂玻璃 + 白字
+         ============================================================ */
+      [data-style="classic"] {
+        --primary: #4caf50;
+        --on-primary: #ffffff;
+        --primary-container: rgba(76, 175, 80, 0.55);
+        --on-primary-container: #ffffff;
+        --secondary-container: rgba(255, 255, 255, 0.28);
+        --on-secondary-container: #ffffff;
+        --tertiary: #ff9800;
+
+        --on-surface: #14281a;
+        --on-surface-variant: #33463a;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #ffffff;
+        --surface-container: #ffffff;
+        --surface-container-high: #ffffff;
+        --surface-container-highest: #ffffff;
+        --outline: rgba(255, 255, 255, 0.5);
+        --outline-variant: rgba(255, 255, 255, 0.32);
+
+        --alpha-card: 0.22;
+        --alpha-panel: 0.08;
+        --alpha-strong: 0.88;
+        --scene-surface: rgba(255, 255, 255, 0.16);
+
+        --shape-xs: 8px;
+        --shape-sm: 12px;
+        --shape-md: 16px;
+        --shape-lg: 18px;
+        --shape-xl: 45px;
+        --shape-full: 60px;
+        --shape-press: 60px;
+
+        --elev-1: 0 2px 6px rgba(0, 0, 0, 0.2);
+        --elev-2: 0 4px 20px rgba(0, 0, 0, 0.2);
+        --elev-3: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      /* 背景：原版就是一张照片，不做提亮和雾化 */
+      [data-style="classic"] body::before {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      [data-style="classic"] body {
+        font-family: "OPPO Sans 4.0", "Google Sans", "Segoe UI", "Noto Color Emoji",
+          "Microsoft YaHei", sans-serif;
+        text-align: center;
+      }
+
+      [data-style="classic"] h1 {
+        font-size: 28px;
+        line-height: 34px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: #2e8b57;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-wrap: balance;
+      }
+
+      [data-style="classic"] .container {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      [data-style="classic"] .top-app-bar {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 60px;
+      }
+
+      [data-style="classic"] .brand-mark {
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      [data-style="classic"] .top-app-bar__title {
+        color: #ffffff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+
+      [data-style="classic"] .top-app-bar__subtitle {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      [data-style="classic"] .left-noise,
+      [data-style="classic"] .right-stats {
+        background: rgba(255, 255, 255, 0.06);
+        border: none;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        border-radius: 18px;
+      }
+
+      [data-style="classic"] .stat-box > div:first-child,
+      [data-style="classic"] .stat-box > div:last-child {
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+
+      [data-style="classic"] .right-stats .stat-box:not(:last-child) {
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+      }
+
+      /* 按钮：绿色胶囊 + 白描边 + 投影，按下回弹缩放 */
+      [data-style="classic"] .btn,
+      [data-style="classic"] .mode-btn {
+        min-width: 100px;
+        height: 42px;
+        padding: 10px 18px;
+        border-radius: 60px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: #4caf50;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 200ms cubic-bezier(0.2, 0.9, 0.2, 1),
+          box-shadow 120ms;
+      }
+
+      [data-style="classic"] .btn--tonal,
+      [data-style="classic"] .btn--outlined,
+      [data-style="classic"] .btn--text {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        height: 40px;
+        padding: 8px 20px;
+        box-shadow: none;
+        font-weight: 600;
+      }
+
+      [data-style="classic"] .btn:hover,
+      [data-style="classic"] .mode-btn:hover {
+        background: #4caf50;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      [data-style="classic"] .btn.is-pressed,
+      [data-style="classic"] .mode-btn.is-pressed {
+        border-radius: 60px;
+        transform: scale(0.94);
+      }
+
+      [data-style="classic"] .btn:disabled {
+        background: rgba(158, 158, 158, 0.95);
+        color: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: none;
+      }
+
+      [data-style="classic"] .segmented {
+        border: none;
+        gap: 12px;
+        overflow: visible;
+        background: transparent;
+        display: flex;
+        justify-content: center;
+      }
+
+      [data-style="classic"] .mode-btn + .mode-btn {
+        border-left: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      [data-style="classic"] .mode-btn.active {
+        border-color: #4caf50;
+        background: rgba(76, 175, 80, 0.5);
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      [data-style="classic"] .mode-btn::before {
+        content: "";
+        width: 0;
+        margin: 0;
+      }
+
+      [data-style="classic"] .mode-btn[data-mode="reading"].active {
+        border-color: #ff9800;
+        background: rgba(255, 152, 0, 0.5);
+      }
+
+      [data-style="classic"] .mode-hint,
+      [data-style="classic"] .sub {
+        color: #ffffff;
+        opacity: 0.92;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      /* 进度条：原版是 28px 高、黑底绿条、文字居中 */
+      [data-style="classic"] .progress-container {
+        height: 28px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 40px;
+        overflow: hidden;
+        margin: 12px 0 8px;
+      }
+
+      [data-style="classic"] .progress-bar {
+        background: #4caf50;
+        border-radius: 40px;
+      }
+
+      [data-style="classic"] .progress-bar::after {
+        display: none;
+      }
+
+      [data-style="classic"] .progress-text {
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      }
+
+      [data-style="classic"] .scene-container {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 24px;
+        backdrop-filter: blur(var(--blur-amount));
+      }
+
+      [data-style="classic"] .history-chart {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+      }
+
+      [data-style="classic"] .history-chart p {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      [data-style="classic"] .chart-bar {
+        background: linear-gradient(to top, #4caf50, #8bc34a);
+        border-radius: 8px 8px 2px 2px;
+      }
+
+      /* 弹窗 / 设置行 */
+      [data-style="classic"] .modal-card {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(var(--blur-amount));
+        color: #14281a;
+      }
+
+      [data-style="classic"] .setting-item {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 14px;
+      }
+
+      [data-style="classic"] .modal-header h3 {
+        color: #2e8b57;
+        font-weight: 700;
+      }
+
+      [data-style="classic"] .achievement {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 14px;
+      }
+
+      [data-style="classic"] .achievement.unlocked {
+        background: rgba(76, 175, 80, 0.18);
+        color: #1b4d21;
+      }
+
+      [data-style="classic"] .icon-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      [data-style="classic"] .md3-ripple {
+        background: #ffffff;
+        opacity: 0.3;
+      }
+
+      [data-style="classic"] .toast {
+        background: rgba(0, 0, 0, 0.8);
+        color: #ffffff;
+      }
+
+      /* 经典风下没有亮/暗概念，隐藏主题按钮 */
+      [data-style="classic"] #themeToggleBtn {
+        display: none;
+      }
+
+      /* ============================================================
+         二、98 风 —— 灰色面板 + 立体边框 + 系统字体
+         ============================================================ */
+      [data-style="win98"] {
+        --primary: #000080;
+        --on-primary: #ffffff;
+        --primary-container: #c0c0c0;
+        --on-primary-container: #000000;
+        --secondary-container: #c0c0c0;
+        --on-secondary-container: #000000;
+
+        --on-surface: #000000;
+        --on-surface-variant: #1a1a1a;
+        --surface-container-lowest: #ffffff;
+        --surface-container-low: #c0c0c0;
+        --surface-container: #c0c0c0;
+        --surface-container-high: #c0c0c0;
+        --surface-container-highest: #c0c0c0;
+        --outline: #808080;
+        --outline-variant: #a0a0a0;
+        --inverse-surface: #000000;
+        --inverse-on-surface: #ffffff;
+
+        --alpha-card: 1;
+        --alpha-panel: 1;
+        --alpha-strong: 100%;
+        --scene-surface: #ffffff;
+
+        --shape-xs: 0;
+        --shape-sm: 0;
+        --shape-md: 0;
+        --shape-lg: 0;
+        --shape-xl: 0;
+        --shape-full: 0;
+        --shape-press: 0;
+
+        --elev-0: none;
+        --elev-1: none;
+        --elev-2: none;
+        --elev-3: none;
+
+        --dur-short1: 0ms;
+        --dur-short2: 0ms;
+        --dur-short4: 0ms;
+        --dur-medium1: 0ms;
+        --dur-medium2: 0ms;
+        --dur-long1: 0ms;
+        --dur-long2: 0ms;
+        --spring-snappy: linear;
+        --spring-spatial: linear;
+        --spring-soft: linear;
+      }
+
+      [data-style="win98"] body {
+        background: #008080;
+        font-family: Tahoma, "MS Sans Serif", "Microsoft YaHei", "SimSun",
+          "Segoe UI", sans-serif;
+        font-size: 12px;
+        color: #000000;
+      }
+
+      [data-style="win98"] body::before {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: transparent;
+      }
+
+      /* 立体面板：白上左、深灰下右 */
+      [data-style="win98"] .container,
+      [data-style="win98"] .left-noise,
+      [data-style="win98"] .right-stats,
+      [data-style="win98"] .top-app-bar,
+      [data-style="win98"] .scene-container,
+      [data-style="win98"] .history-chart {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        border-radius: 0;
+        box-shadow: none !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      [data-style="win98"] .top-app-bar {
+        padding: 2px 4px 2px 6px;
+      }
+
+      [data-style="win98"] .brand-mark {
+        border-radius: 0;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        font-size: 14px;
+      }
+
+      [data-style="win98"] .top-app-bar__title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #000000;
+        letter-spacing: 0;
+      }
+
+      [data-style="win98"] .top-app-bar__subtitle {
+        font-size: 10px;
+        color: #404040;
+      }
+
+      [data-style="win98"] h1 {
+        font-family: Tahoma, "MS Sans Serif", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 22px;
+        font-weight: 700;
+        color: #000000;
+        text-shadow: none;
+        letter-spacing: 0;
+      }
+
+      [data-style="win98"] .sub,
+      [data-style="win98"] .mode-hint {
+        color: #000000;
+        font-size: 11px;
+      }
+
+      /* 按钮：3D 凸起，按下凹下 */
+      [data-style="win98"] .btn,
+      [data-style="win98"] .mode-btn,
+      [data-style="win98"] .icon-btn,
+      [data-style="win98"] .style-opt,
+      [data-style="win98"] .close-modal {
+        min-width: 0;
+        min-height: 23px;
+        height: 26px;
+        padding: 2px 10px;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        border-radius: 0;
+        background: #c0c0c0;
+        color: #000000;
+        font-family: Tahoma, "MS Sans Serif", "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        box-shadow: none;
+        transform: none;
+      }
+
+      [data-style="win98"] .btn:hover,
+      [data-style="win98"] .mode-btn:hover,
+      [data-style="win98"] .icon-btn:hover {
+        background: #c0c0c0;
+        box-shadow: none;
+      }
+
+      [data-style="win98"] .btn.is-pressed,
+      [data-style="win98"] .mode-btn.is-pressed,
+      [data-style="win98"] .icon-btn.is-pressed,
+      [data-style="win98"] .btn:active {
+        border-color: #808080 #ffffff #ffffff #808080;
+        transform: none;
+        padding: 3px 9px 1px 11px;
+      }
+
+      [data-style="win98"] .btn:disabled {
+        color: #808080;
+        text-shadow: 1px 1px 0 #ffffff;
+        background: #c0c0c0;
+        border-color: #ffffff #808080 #808080 #ffffff;
+      }
+
+      [data-style="win98"] .segmented {
+        gap: 4px;
+        border: none;
+        display: flex;
+        justify-content: center;
+      }
+
+      [data-style="win98"] .mode-btn + .mode-btn {
+        border-left: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        margin-left: 4px;
+      }
+
+      [data-style="win98"] .mode-btn.active {
+        background: #c0c0c0;
+        color: #000000;
+        font-weight: 700;
+        border-color: #808080 #ffffff #ffffff #808080;
+      }
+
+      [data-style="win98"] .mode-btn::before {
+        content: "";
+        width: 0;
+        margin: 0;
+      }
+
+      /* 进度条：凹陷槽 + 蓝色方块 */
+      [data-style="win98"] .progress-container {
+        height: 20px;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        overflow: hidden;
+        margin: 10px 0 12px;
+      }
+
+      [data-style="win98"] .progress-bar {
+        background: #000080;
+        background-image: repeating-linear-gradient(
+          to right,
+          #000080 0 12px,
+          transparent 12px 14px
+        );
+        border-radius: 0;
+        transition: none;
+      }
+
+      [data-style="win98"] .progress-bar::after {
+        display: none;
+      }
+
+      [data-style="win98"] .progress-text {
+        right: 6px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        color: #000000;
+        font-size: 11px;
+        font-weight: 400;
+      }
+
+      /* 统计区 */
+      [data-style="win98"] .stat-box {
+        padding: 6px 8px;
+        border-radius: 0;
+      }
+
+      [data-style="win98"] .stat-box > div:first-child {
+        font-size: 11px;
+        color: #000000;
+      }
+
+      [data-style="win98"] .stat-box > div:last-child {
+        font-size: 15px;
+        font-weight: 700;
+        color: #000080;
+      }
+
+      [data-style="win98"] .right-stats .stat-box:not(:last-child) {
+        border-bottom: 1px solid #808080;
+        box-shadow: 0 1px 0 #ffffff;
+      }
+
+      /* 音量条：凹陷槽 */
+      [data-style="win98"] .noise-visualizer {
+        background: #ffffff;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      [data-style="win98"] .noise-fill {
+        border-radius: 0;
+        background: #000080;
+      }
+
+      [data-style="win98"] .noise-indicator {
+        background: #000000;
+        box-shadow: none;
+        border-radius: 0;
+        height: 2px;
+      }
+
+      [data-style="win98"] .noise-threshold {
+        border-top: 2px dashed #808080;
+      }
+
+      [data-style="win98"] #noiseLevel,
+      [data-style="win98"] .left-noise .mode-text,
+      [data-style="win98"] .mode-label {
+        color: #000000;
+        font-size: 10px;
+        font-family: Tahoma, sans-serif;
+      }
+
+      /* 弹窗：灰色窗口 + 深蓝标题栏 */
+      [data-style="win98"] .modal-overlay {
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      [data-style="win98"] .modal-card {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        border-radius: 0;
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+        padding: 4px;
+        backdrop-filter: none;
+      }
+
+      [data-style="win98"] .modal-header {
+        background: linear-gradient(90deg, #000080, #1084d0);
+        margin: 0 0 10px;
+        padding: 3px 4px 3px 8px;
+      }
+
+      [data-style="win98"] .modal-header h3 {
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: Tahoma, "MS Sans Serif", sans-serif;
+      }
+
+      [data-style="win98"] .close-modal {
+        min-width: 18px;
+        width: 18px;
+        height: 16px;
+        min-height: 16px;
+        padding: 0;
+        font-size: 10px;
+      }
+
+      [data-style="win98"] .settings-grid {
+        gap: 6px;
+        padding: 0 2px 4px;
+      }
+
+      [data-style="win98"] .setting-item {
+        background: #c0c0c0;
+        border: 1px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        padding: 6px 8px;
+      }
+
+      [data-style="win98"] .setting-label,
+      [data-style="win98"] .setting-label > span:last-child {
+        color: #000000;
+        font-size: 11px;
+        font-weight: 400;
+        margin-bottom: 6px;
+      }
+
+      [data-style="win98"] input[type="number"],
+      [data-style="win98"] input[type="range"] {
+        font-family: Tahoma, sans-serif;
+        font-size: 11px;
+      }
+
+      [data-style="win98"] input[type="number"] {
+        width: 64px;
+        padding: 2px 4px;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        background: #ffffff;
+      }
+
+      [data-style="win98"] input[type="range"]::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 0;
+        background: #ffffff;
+        border: 1px solid #808080;
+        box-shadow: inset 1px 1px 0 #808080;
+      }
+
+      [data-style="win98"] input[type="range"]::-webkit-slider-thumb {
+        width: 12px;
+        height: 18px;
+        margin-top: -7px;
+        border-radius: 0;
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        box-shadow: none;
+      }
+
+      [data-style="win98"] .switch {
+        width: 14px;
+        height: 14px;
+      }
+
+      [data-style="win98"] .slider {
+        inset: 0;
+        border-radius: 0;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        background: #ffffff;
+      }
+
+      [data-style="win98"] .slider::before {
+        display: none;
+      }
+
+      [data-style="win98"] .switch input:checked + .slider {
+        background: #ffffff;
+        border-color: #808080 #ffffff #ffffff #808080;
+      }
+
+      [data-style="win98"] .switch input:checked + .slider::before {
+        display: block;
+        content: "✔";
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+        left: 0;
+        top: 0;
+        transform: none;
+        background: transparent;
+        color: #000000;
+        font-size: 10px;
+        line-height: 10px;
+        text-align: center;
+      }
+
+      [data-style="win98"] .style-switch {
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        margin-top: 6px;
+      }
+
+      [data-style="win98"] .style-opt + .style-opt {
+        border-left: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+      }
+
+      [data-style="win98"] .style-opt.active {
+        background: #c0c0c0;
+        font-weight: 700;
+        border-color: #808080 #ffffff #ffffff #808080;
+      }
+
+      [data-style="win98"] .achievement {
+        background: #c0c0c0;
+        border: 1px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        border-radius: 0;
+        margin: 4px 0;
+      }
+
+      [data-style="win98"] .achievement.unlocked {
+        background: #d4d0c8;
+        color: #000000;
+      }
+
+      [data-style="win98"] .achievement-icon {
+        background: #ffffff;
+        border: 1px solid #808080;
+        border-radius: 0;
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+
+      [data-style="win98"] .achievement-title {
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      [data-style="win98"] .achievement-info {
+        font-size: 11px;
+      }
+
+      /* 图表 / 场景 */
+      [data-style="win98"] .history-chart {
+        padding: 6px;
+      }
+
+      [data-style="win98"] .history-chart p {
+        color: #000000;
+        font-size: 11px;
+      }
+
+      [data-style="win98"] .chart-bar {
+        border-radius: 0;
+        background: #000080;
+      }
+
+      [data-style="win98"] .scene-container:empty::after {
+        color: #808080;
+        font-size: 11px;
+      }
+
+      /* toast：98 输入框式提示 */
+      [data-style="win98"] .toast {
+        background: #ffffe1;
+        color: #000000;
+        border: 1px solid #000000;
+        border-radius: 0;
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+        font-size: 11px;
+        padding: 6px 12px;
+      }
+
+      [data-style="win98"] .toast--error {
+        background: #ffd7d7;
+        color: #000000;
+      }
+
+      [data-style="win98"] .credit-link {
+        background: #c0c0c0;
+        color: #000000;
+        border: 2px solid;
+        border-color: #ffffff #808080 #808080 #ffffff;
+        border-radius: 0;
+        font-size: 10px;
+        backdrop-filter: none;
+      }
+
+      [data-style="win98"] .md3-ripple {
+        display: none;
+      }
+
+      [data-style="win98"] #themeToggleBtn {
+        display: none;
+      }
+
+      /* 顶栏做成 Win98 窗口标题栏 */
+      [data-style="win98"] .top-app-bar {
+        background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+        border-color: #ffffff #808080 #808080 #ffffff;
+      }
+
+      [data-style="win98"] .top-app-bar__title {
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      [data-style="win98"] .top-app-bar__subtitle {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      [data-style="win98"] .brand-mark {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+      }
+
+      [data-style="win98"] ::selection {
+        background: #000080;
+        color: #ffffff;
+      }
     </style>
   </head>
   <body>
@@ -1623,6 +2507,10 @@
           var t = localStorage.getItem("md3-theme");
           if (t === "dark" || t === "light") {
             document.documentElement.setAttribute("data-theme", t);
+          }
+          var st = localStorage.getItem("md3-style");
+          if (st === "md3" || st === "classic" || st === "win98") {
+            document.documentElement.setAttribute("data-style", st);
           }
         } catch (e) {}
       })();
@@ -1721,6 +2609,17 @@
           <button class="icon-btn close-modal" id="closeSettingsBtn" aria-label="关闭">✕</button>
         </div>
         <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>🎨 界面风格</span>
+              <span id="styleNameValue">MD3 火力全开</span>
+            </div>
+            <div class="style-switch" id="styleSwitch" role="tablist" aria-label="界面风格">
+              <button class="style-opt active" data-style="md3" type="button" role="tab">MD3</button>
+              <button class="style-opt" data-style="classic" type="button" role="tab">经典</button>
+              <button class="style-opt" data-style="win98" type="button" role="tab">98</button>
+            </div>
+          </div>
           <div class="setting-item">
             <div class="setting-label">
               <span>🔇 安静阈值 (低于此值)</span>
@@ -2838,6 +3737,41 @@
         setTimeout(function () {
           Array.prototype.forEach.call(ranges, syncRange);
         }, 300);
+
+        /* ========== 2.5 界面风格（MD3 / 经典 / 98）========== */
+        var STYLE_KEY = "md3-style";
+        var STYLE_NAMES = {
+          md3: "MD3 火力全开",
+          classic: "AI 经典风",
+          win98: "98 风",
+        };
+        var styleOpts = document.querySelectorAll(".style-opt");
+        var styleLabel = document.getElementById("styleNameValue");
+
+        function applyStyle(name) {
+          root.setAttribute("data-style", name);
+          Array.prototype.forEach.call(styleOpts, function (b) {
+            b.classList.toggle("active", b.dataset.style === name);
+          });
+          if (styleLabel) styleLabel.textContent = STYLE_NAMES[name] || name;
+        }
+
+        var savedStyle = "md3";
+        try {
+          var sVal = localStorage.getItem(STYLE_KEY);
+          if (sVal && STYLE_NAMES[sVal]) savedStyle = sVal;
+        } catch (e) {}
+        applyStyle(savedStyle);
+
+        Array.prototype.forEach.call(styleOpts, function (btn) {
+          btn.addEventListener("click", function () {
+            var name = btn.dataset.style;
+            applyStyle(name);
+            try {
+              localStorage.setItem(STYLE_KEY, name);
+            } catch (e) {}
+          });
+        });
 
         /* ========== 3. 界面通透度 ========== */
         var alphaInput = document.getElementById("surfaceAlpha");
