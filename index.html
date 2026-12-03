@@ -82,8 +82,7 @@
         --scrim: #000000;
 
         --scene-surface: #e9f4e0;
-        --bg-brightness: 1.18;
-        --bg-scrim: rgba(247, 251, 242, 0.8);
+        --bg-brightness: 1.16;
 
         /* ---- elevation ---- */
         --elev-0: none;
@@ -106,17 +105,30 @@
         /* ---- misc ---- */
         --blur-amount: 10px;
 
-        /* ---- motion: M3 Expressive springs ---- */
-        --spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
-        --spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
-        --spring-soft: cubic-bezier(0.2, 0.9, 0.3, 1);
-        --dur-fast: 180ms;
-        --dur: 320ms;
-        --dur-slow: 480ms;
+        /* ---- motion: MD3 官方 easing / duration 令牌 ---- */
+        --ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+        --ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+        --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+        --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+        --dur-short1: 100ms;
+        --dur-short2: 150ms;
+        --dur-short4: 200ms;
+        --dur-medium1: 250ms;
+        --dur-medium2: 300ms;
+        --dur-long1: 450ms;
+        --dur-long2: 500ms;
 
-        /* ---- expressive translucent surfaces ---- */
-        --alpha-card: 0.74;
-        --alpha-panel: 0.66;
+        /* 旧变量名做别名，全部指向 MD3 曲线 */
+        --dur-fast: var(--dur-short2);
+        --dur: var(--dur-medium1);
+        --dur-slow: var(--dur-long2);
+        --spring-snappy: var(--ease-emphasized);
+        --spring-spatial: var(--ease-standard);
+        --spring-soft: var(--ease-standard-decelerate);
+
+        /* ---- 表面通透度（设置面板可调）---- */
+        --alpha-card: 0.78;
+        --alpha-panel: 0.72;
         --shape-press: 24px;
       }
 
@@ -154,8 +166,7 @@
         --scrim: #000000;
 
         --scene-surface: #1b2b1c;
-        --bg-brightness: 1.22;
-        --bg-scrim: rgba(9, 12, 8, 0.8);
+        --bg-brightness: 1;
 
         --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
         --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
@@ -195,8 +206,7 @@
           --inverse-surface: #e1e4db;
           --inverse-on-surface: #2e322b;
           --scene-surface: #1b2b1c;
-        --bg-brightness: 1.22;
-        --bg-scrim: rgba(9, 12, 8, 0.8);
+        --bg-brightness: 1;
 
           --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
           --elev-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px 2px rgba(0, 0, 0, 0.3);
@@ -230,7 +240,7 @@
         content: "";
         position: fixed;
         inset: 0;
-        background: var(--bg-scrim);
+        background: transparent;
         backdrop-filter: brightness(var(--bg-brightness)) saturate(1.06);
         -webkit-backdrop-filter: brightness(var(--bg-brightness)) saturate(1.06);
         z-index: 0;
@@ -310,7 +320,11 @@
         margin: 8px auto 0;
         padding: 8px 8px 8px 12px;
         border-radius: var(--shape-full);
-        background: color-mix(in srgb, var(--surface-container-low) 55%, transparent);
+        background: color-mix(
+          in srgb,
+          var(--surface-container-low) calc(var(--alpha-panel) * 80%),
+          transparent
+        );
         backdrop-filter: blur(var(--blur-amount)) saturate(140%);
         -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(140%);
         border: 1px solid color-mix(in srgb, var(--outline-variant) 55%, transparent);
@@ -360,7 +374,6 @@
 
       /* ---------- icon button ---------- */
       .icon-btn {
-        --ripple-ink: color-mix(in srgb, var(--primary) 30%, transparent);
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -382,67 +395,32 @@
         font-family: inherit;
       }
 
-      .icon-btn:active {
+      .icon-btn:hover {
+        background: color-mix(in srgb, var(--on-surface-variant) 8%, transparent);
+      }
+
+      .icon-btn.is-pressed {
         border-radius: var(--shape-press);
         transform: scale(0.93);
-        transition: border-radius 260ms var(--spring-spatial),
-          transform 260ms var(--spring-spatial);
+        background: color-mix(in srgb, var(--on-surface-variant) 12%, transparent);
       }
 
-      .icon-btn::after,
-      .btn::after,
-      .mode-btn::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: currentColor;
-        opacity: 0;
-        transition: opacity 0.15s var(--ease-standard);
-        pointer-events: none;
-        z-index: 0;
-      }
+      /* 不使用状态层，悬停/按压直接改按钮自身背景 */
 
-      .icon-btn:hover::after,
-      .btn:hover::after,
-      .mode-btn:hover::after {
-        opacity: 0.08;
-      }
-
-      .icon-btn:active::after,
-      .btn:active::after,
-      .mode-btn:active::after {
-        opacity: 0.12;
-      }
-
-      /* 新 MD3 触点反馈：中心实、边缘透明的径向渐变圆 */
+      /* 波纹：实心圆扩散 */
       .md3-ripple {
         position: absolute;
         border-radius: 50%;
-        background: radial-gradient(
-          circle at center,
-          var(--ripple-ink) 0%,
-          color-mix(in srgb, var(--ripple-ink) 46%, transparent) 22%,
-          color-mix(in srgb, var(--ripple-ink) 14%, transparent) 46%,
-          transparent 66%
-        );
-        opacity: 1;
-        transform: scale(0.2);
-        animation: md3Ripple 620ms var(--spring-soft) forwards;
+        background: currentColor;
+        opacity: 0.22;
+        transform: scale(0);
+        animation: md3Ripple 550ms var(--ease-standard) forwards;
         pointer-events: none;
         z-index: 0;
-        will-change: transform, opacity;
       }
 
       @keyframes md3Ripple {
-        0% {
-          transform: scale(0.2);
-          opacity: 0.95;
-        }
-        55% {
-          opacity: 0.55;
-        }
-        100% {
+        to {
           transform: scale(1);
           opacity: 0;
         }
@@ -466,37 +444,52 @@
         font-weight: 500;
         letter-spacing: 0.1px;
         cursor: pointer;
-        transition: box-shadow var(--dur-fast) var(--ease-standard),
-          background-color var(--dur-fast) var(--ease-standard),
-          border-color var(--dur-fast) var(--ease-standard),
-          border-radius var(--dur) var(--spring-snappy),
-          transform var(--dur) var(--spring-snappy);
+        transition: box-shadow var(--dur-short4) var(--ease-standard),
+          background-color var(--dur-short4) var(--ease-standard),
+          border-color var(--dur-short4) var(--ease-standard),
+          border-radius var(--dur-medium1) var(--ease-emphasized),
+          transform var(--dur-medium1) var(--ease-emphasized);
         white-space: nowrap;
       }
 
       .btn--filled {
         background: var(--primary);
         color: var(--on-primary);
-        --ripple-ink: rgba(255, 255, 255, 0.55);
       }
       .btn--filled:hover {
         box-shadow: var(--elev-1);
+        background: color-mix(in srgb, var(--primary) 92%, var(--on-primary));
+      }
+
+      .btn--filled.is-pressed {
+        background: color-mix(in srgb, var(--primary) 88%, var(--on-primary));
       }
 
       .btn--tonal {
         background: var(--secondary-container);
         color: var(--on-secondary-container);
-        --ripple-ink: rgba(255, 255, 255, 0.6);
       }
       .btn--tonal:hover {
         box-shadow: var(--elev-1);
+        background: color-mix(
+          in srgb,
+          var(--secondary-container) 92%,
+          var(--on-secondary-container)
+        );
+      }
+
+      .btn--tonal.is-pressed {
+        background: color-mix(
+          in srgb,
+          var(--secondary-container) 88%,
+          var(--on-secondary-container)
+        );
       }
 
       .btn--outlined {
         background: transparent;
         color: var(--primary);
         border: 1px solid var(--outline);
-        --ripple-ink: color-mix(in srgb, var(--primary) 34%, transparent);
       }
       .btn--outlined:hover {
         background: color-mix(in srgb, var(--primary) 8%, transparent);
@@ -506,15 +499,20 @@
         background: transparent;
         color: var(--primary);
         padding: 0 16px;
-        --ripple-ink: color-mix(in srgb, var(--primary) 34%, transparent);
       }
 
-      /* M3 Expressive：按压时轻微收圆（pill → 24px），不做直角突变 */
-      .btn:not(:disabled):active {
+      .btn--text:hover {
+        background: color-mix(in srgb, var(--primary) 8%, transparent);
+      }
+
+      .btn--text.is-pressed {
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+      }
+
+      /* 按压期间保持圆角方形，松开才回弹为胶囊 */
+      .btn.is-pressed {
         border-radius: var(--shape-press);
         transform: scale(0.97);
-        transition: border-radius 260ms var(--spring-spatial),
-          transform 260ms var(--spring-spatial);
       }
 
       .btn:disabled,
@@ -527,8 +525,8 @@
         transform: none;
       }
 
-      .btn:disabled::after {
-        opacity: 0 !important;
+      .btn:disabled {
+        box-shadow: none;
       }
 
       /* 圆形图标按钮（成就）保持轻盈 */
@@ -708,7 +706,6 @@
       }
 
       .mode-btn {
-        --ripple-ink: color-mix(in srgb, var(--on-surface) 26%, transparent);
         position: relative;
         overflow: hidden;
         isolation: isolate;
@@ -729,7 +726,11 @@
           color var(--dur-fast) var(--ease-standard);
       }
 
-      .mode-btn:active {
+      .mode-btn:hover {
+        background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+      }
+
+      .mode-btn.is-pressed {
         transform: scale(0.97);
       }
 
@@ -740,7 +741,6 @@
       .mode-btn.active {
         background: var(--secondary-container);
         color: var(--on-secondary-container);
-        --ripple-ink: rgba(255, 255, 255, 0.6);
       }
 
       .mode-btn::before {
@@ -1268,31 +1268,118 @@
         margin-bottom: 2px;
       }
 
-      /* ---------- snackbar ---------- */
-      .notification {
+      /* ---------- toast（Android 风格，独立堆叠区）---------- */
+      #notification {
+        display: none !important;
+      }
+
+      .toast-region {
         position: fixed;
         left: 50%;
-        bottom: 24px;
-        z-index: 1100;
-        max-width: min(92vw, 520px);
-        padding: 14px 20px;
-        border-radius: var(--shape-sm);
+        bottom: 46px;
+        z-index: 1200;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        width: max-content;
+        max-width: min(92vw, 560px);
+        pointer-events: none;
+      }
+
+      .toast {
+        padding: 12px 22px;
+        border-radius: var(--shape-full);
         background: var(--inverse-surface);
         color: var(--inverse-on-surface);
         font-size: 14px;
         line-height: 20px;
         font-weight: 500;
+        text-align: center;
         box-shadow: var(--elev-3);
+        max-width: 100%;
         opacity: 0;
-        transform: translateX(-50%) translateY(16px) scale(0.98);
-        transition: opacity var(--dur-fast) var(--ease-standard),
-          transform var(--dur-slow) var(--spring-spatial);
-        pointer-events: none;
+        transform: scale(0.86);
+        transform-origin: center;
+        transition: opacity var(--dur-short4) var(--ease-standard-decelerate),
+          transform var(--dur-medium1) var(--ease-emphasized-decelerate);
       }
 
-      .notification.show {
+      .toast--in {
         opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(1);
+        transform: scale(1);
+      }
+
+      .toast--out {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity var(--dur-short2) var(--ease-standard-accelerate),
+          transform var(--dur-short2) var(--ease-standard-accelerate);
+      }
+
+      .toast--error {
+        background: #8f2b26;
+        color: #fff5f4;
+      }
+
+      /* ---------- 右下角署名 ---------- */
+      .credit-link {
+        position: fixed;
+        right: 14px;
+        bottom: 10px;
+        z-index: 4;
+        padding: 4px 10px;
+        border: none;
+        border-radius: var(--shape-full);
+        background: color-mix(in srgb, var(--surface-container-low) 82%, transparent);
+        backdrop-filter: blur(var(--blur-amount));
+        -webkit-backdrop-filter: blur(var(--blur-amount));
+        color: var(--on-surface-variant);
+        font-family: inherit;
+        font-size: 11px;
+        line-height: 16px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        opacity: 0.9;
+        transition: background-color var(--dur-short4) var(--ease-standard),
+          opacity var(--dur-short4) var(--ease-standard);
+      }
+
+      .credit-link:hover {
+        opacity: 1;
+        background: color-mix(in srgb, var(--surface-container-high) 80%, transparent);
+      }
+
+      .credit-text {
+        margin: 0;
+        text-align: left;
+        font-size: 14px;
+        line-height: 24px;
+        color: var(--on-surface);
+      }
+
+      .credit-text a {
+        color: var(--primary);
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        pointer-events: auto;
+      }
+
+      .credit-tag {
+        display: block;
+        width: fit-content;
+        margin: 0 0 12px;
+        padding: 4px 12px;
+        border-radius: var(--shape-full);
+        background: var(--primary-container);
+        color: var(--on-primary-container);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
       }
 
       /* ---------- start transition ---------- */
@@ -1500,7 +1587,8 @@
       })();
     </script>
 
-    <div class="notification" id="notification"></div>
+    <div class="notification" id="notification" aria-hidden="true"></div>
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
     <!-- Top app bar -->
     <header class="top-app-bar">
@@ -1634,6 +1722,13 @@
             </div>
             <input type="range" id="blurSlider" min="0" max="20" value="10" step="0.5" />
           </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>🫧 界面通透度</span>
+              <span id="surfaceAlphaValue">78</span>
+            </div>
+            <input type="range" id="surfaceAlpha" min="30" max="100" value="78" step="1" />
+          </div>
         </div>
       </div>
     </div>
@@ -1646,6 +1741,26 @@
           <button class="icon-btn close-modal" id="closeAchieveBtn" aria-label="关闭">✕</button>
         </div>
         <div id="achievementsList"></div>
+      </div>
+    </div>
+
+    <!-- 右下角署名 / 反馈 -->
+    <button class="credit-link" id="creditBtn" type="button">
+      由 2502 的电教员编辑并改善 · 反馈
+    </button>
+
+    <div id="creditModal" class="modal-overlay">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="creditTitle">
+        <div class="modal-header">
+          <h3 id="creditTitle">关于本页面</h3>
+          <button class="icon-btn close-modal" id="closeCreditBtn" aria-label="关闭">✕</button>
+        </div>
+        <span class="credit-tag">2502 · 电教员</span>
+        <p class="credit-text">
+          由 2502 的电教员编辑并改善，意见可以上我们班反馈。如果你不是邢台十二中，可以上
+          bilibili → <a href="https://search.bilibili.com/upuser?keyword=%E5%8F%AA%E6%98%AF%E8%B7%B3%E8%B7%83%E5%96%B5" target="_blank" rel="noopener noreferrer">只是跳跃喵</a>
+          反馈。
+        </p>
       </div>
     </div>
 
@@ -2570,9 +2685,11 @@
       });
     </script>
       <script>
-      // ---------- MD3 主题切换 + 涟漪反馈 ----------
+      // ---------- MD3 主题 / 交互增强（不触碰游戏脚本）----------
       (function () {
         var root = document.documentElement;
+
+        /* ========== 1. 主题切换 ========== */
         var themeBtn = document.getElementById("themeToggleBtn");
         var themeIcon = document.getElementById("themeIcon");
         var metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -2594,9 +2711,7 @@
           if (metaTheme)
             metaTheme.setAttribute("content", t === "dark" ? "#10140F" : "#F7FBF2");
         }
-
         applyTheme(currentTheme());
-
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
             var next = currentTheme() === "dark" ? "light" : "dark";
@@ -2607,7 +2722,7 @@
           });
         }
 
-        // 滑块已填充比例（MD3 active track）
+        /* ========== 2. 滑块已填充比例 ========== */
         var ranges = document.querySelectorAll('input[type="range"]');
         function syncRange(el) {
           var min = parseFloat(el.min) || 0;
@@ -2626,12 +2741,42 @@
           });
           syncRange(el);
         });
-        // 设置载入后同步一次（游戏脚本会写入 localStorage 的值）
         setTimeout(function () {
           Array.prototype.forEach.call(ranges, syncRange);
         }, 300);
 
-        // 触摸屏长按 / 右键：不出上下文菜单（输入框除外，保证可粘贴）
+        /* ========== 3. 界面通透度 ========== */
+        var alphaInput = document.getElementById("surfaceAlpha");
+        var alphaLabel = document.getElementById("surfaceAlphaValue");
+        var ALPHA_KEY = "md3-surface-alpha";
+
+        function applyAlpha(v) {
+          var card = Math.min(1, Math.max(0.1, v / 100));
+          var panel = Math.min(1, Math.max(0.1, (v - 6) / 100));
+          root.style.setProperty("--alpha-card", card.toFixed(3));
+          root.style.setProperty("--alpha-panel", panel.toFixed(3));
+          if (alphaLabel) alphaLabel.textContent = Math.round(v);
+        }
+
+        if (alphaInput) {
+          var savedAlpha = null;
+          try {
+            savedAlpha = localStorage.getItem(ALPHA_KEY);
+          } catch (e) {}
+          if (savedAlpha !== null && !isNaN(parseFloat(savedAlpha))) {
+            alphaInput.value = savedAlpha;
+          }
+          applyAlpha(parseFloat(alphaInput.value));
+          alphaInput.addEventListener("input", function () {
+            var v = parseFloat(alphaInput.value);
+            applyAlpha(v);
+            try {
+              localStorage.setItem(ALPHA_KEY, String(v));
+            } catch (e) {}
+          });
+        }
+
+        /* ========== 4. 右键 / 长按不出菜单 ========== */
         document.addEventListener(
           "contextmenu",
           function (e) {
@@ -2642,21 +2787,70 @@
           { passive: false }
         );
 
-        // 网络字体到达后实时替换（Google Sans → 备用 OPPO Sans / Segoe UI）
+        /* ========== 5. 字体就绪标记 ========== */
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(function () {
             root.classList.add("fonts-ready");
           });
         }
 
-        // 涟漪
-        var rippleTargets = ".btn, .icon-btn, .mode-btn, .close-modal";
+        /* ========== 6. 按下状态（保持圆角方形直到松开）========== */
+        var pressTimers = new WeakMap();
+        var PRESS_SEL = ".btn, .icon-btn, .mode-btn, .credit-link";
+
+        function pressEl(el) {
+          if (!el) return;
+          clearTimeout(pressTimers.get(el));
+          el.classList.add("is-pressed");
+        }
+        function releaseEl(el) {
+          if (!el) return;
+          clearTimeout(pressTimers.get(el));
+          pressTimers.set(
+            el,
+            setTimeout(function () {
+              el.classList.remove("is-pressed");
+            }, 90)
+          );
+        }
+
+        document.addEventListener(
+          "pointerdown",
+          function (e) {
+            var t = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
+            if (t) pressEl(t);
+          },
+          true
+        );
+
+        ["pointerup", "pointercancel"].forEach(function (ev) {
+          document.addEventListener(
+            ev,
+            function (e) {
+              var t = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
+              if (t) releaseEl(t);
+            },
+            true
+          );
+        });
+
+        document.addEventListener(
+          "pointerleave",
+          function (e) {
+            var t = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
+            if (t) releaseEl(t);
+          },
+          true
+        );
+
+        /* ========== 7. 波纹 ========== */
+        var rippleTargets = ".btn, .icon-btn, .mode-btn, .close-modal, .credit-link";
         document.addEventListener("pointerdown", function (e) {
           var target =
             e.target && e.target.closest ? e.target.closest(rippleTargets) : null;
-          if (!target || target.disabled) return;
+          if (!target) return;
           var rect = target.getBoundingClientRect();
-          var size = Math.min(rect.width, rect.height) * 1.8;
+          var size = Math.max(rect.width, rect.height) * 2.2;
           var ripple = document.createElement("span");
           ripple.className = "md3-ripple";
           ripple.style.width = size + "px";
@@ -2667,6 +2861,146 @@
           setTimeout(function () {
             if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
           }, 600);
+        });
+
+        /* ========== 8. Toast 堆叠系统 ========== */
+        var toastRegion = document.getElementById("toastRegion");
+        var toastSrc = document.getElementById("notification");
+        var TOAST_MS = 2600;
+        var TOAST_MAX = 4;
+        var lastToastMsg = "";
+        var wasShown = false;
+
+        function dismissToast(el) {
+          if (!el || el.dataset.leaving) return;
+          el.dataset.leaving = "1";
+          clearTimeout(el._timer);
+          el.classList.remove("toast--in");
+          el.classList.add("toast--out");
+
+          var others = Array.prototype.slice
+            .call(toastRegion.children)
+            .filter(function (c) {
+              return c !== el && !c.dataset.leaving;
+            });
+          var before = others.map(function (c) {
+            return c.getBoundingClientRect().top;
+          });
+
+          setTimeout(function () {
+            el.remove();
+            others.forEach(function (c, i) {
+              var after = c.getBoundingClientRect().top;
+              var dy = before[i] - after;
+              if (!dy) return;
+              c.style.transition = "none";
+              c.style.transform = "translateY(" + dy + "px) scale(1)";
+              void c.offsetHeight;
+              c.style.transition = "";
+              c.style.transform = "";
+            });
+          }, 160);
+        }
+
+        function pushToast(msg, isErr) {
+          if (!toastRegion) return;
+          var alive = Array.prototype.slice
+            .call(toastRegion.children)
+            .filter(function (c) {
+              return !c.dataset.leaving;
+            });
+
+          var dup = alive.filter(function (c) {
+            return c.dataset.msg === msg;
+          })[0];
+          if (dup) {
+            clearTimeout(dup._timer);
+            dup._timer = setTimeout(function () {
+              dismissToast(dup);
+            }, TOAST_MS);
+            return;
+          }
+
+          var el = document.createElement("div");
+          el.className = "toast" + (isErr ? " toast--error" : "");
+          el.dataset.msg = msg;
+          el.textContent = msg;
+          toastRegion.insertBefore(el, toastRegion.firstChild);
+
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              el.classList.add("toast--in");
+            });
+          });
+
+          el._timer = setTimeout(function () {
+            dismissToast(el);
+          }, TOAST_MS);
+
+          var now = alive.concat([el]);
+          if (now.length > TOAST_MAX) {
+            dismissToast(now[now.length - 1]);
+          }
+        }
+
+        if (toastSrc && toastRegion) {
+          var readNotice = function () {
+            var shown = toastSrc.classList.contains("show");
+            var msg = (toastSrc.textContent || "").trim();
+            if (!shown) {
+              wasShown = false;
+              return;
+            }
+            if (!msg) return;
+            if (wasShown && msg === lastToastMsg) return;
+            wasShown = true;
+            lastToastMsg = msg;
+            var bg = toastSrc.style.background || "";
+            var isErr = /#d32f2f|211,\s*47,\s*47/i.test(bg);
+            pushToast(msg, isErr);
+          };
+          new MutationObserver(readNotice).observe(toastSrc, {
+            childList: true,
+            characterData: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["style", "class"],
+          });
+        }
+
+        /* ========== 9. 署名弹窗 ========== */
+        var creditBtn = document.getElementById("creditBtn");
+        var creditModal = document.getElementById("creditModal");
+        var closeCreditBtn = document.getElementById("closeCreditBtn");
+
+        if (creditBtn) {
+          creditBtn.addEventListener("click", function () {
+            if (creditModal) creditModal.classList.add("active");
+          });
+        }
+        if (closeCreditBtn) {
+          closeCreditBtn.addEventListener("click", function () {
+            if (creditModal) creditModal.classList.remove("active");
+          });
+        }
+
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".modal-overlay"),
+          function (ov) {
+            ov.addEventListener("click", function (e) {
+              if (e.target === ov) ov.classList.remove("active");
+            });
+          }
+        );
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          Array.prototype.forEach.call(
+            document.querySelectorAll(".modal-overlay.active"),
+            function (ov) {
+              ov.classList.remove("active");
+            }
+          );
         });
       })();
     </script>
